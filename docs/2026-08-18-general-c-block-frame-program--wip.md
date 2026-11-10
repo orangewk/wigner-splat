@@ -211,9 +211,9 @@ V ≢ 0 を L0 非依存の場合分けで示しており、本補題の (W_c-3)
 | **ROUTE-PROD ATLAS-OUTER-ROUTING(open obligation 候補)** | §8.16 追記(設計記録)、§8.17 (AT-*)、§8.22 (CC-7)、§8.27 (OS-0)(b)、§8.31 carrier_witness-v2 | atlas outer routing([1:0]/[0:1] の成分射影 routing)の **typed producer**、または (OS-0)(b) の一致検証を norm 極限による side 決定へ置換する versioned 改訂。producer が無い現状では **interior・boundary 双方の one_sided lane が unresolved(ROUTING-PENDING)** のまま(§8.32 [R-T3A5 R1-02][R2-02]) | **候補(orange 裁定待ち — 登録は §8.32 R2 で追加、着手は未決)**。**Sol #22 推奨 = (ii)**(one_sided_norm_checked-v1(side, vanishing_norm_ref, surviving_norm_ref) の versioned constructor — (OS-1)–(OS-3) は norm 極限しか使わず、§8.16 の outer chart は零点近傍の空間 chart で別概念なので (i) は二種の outer を人工結合する危険; vacuous 化・deep-flat との二重計上なし、既存 decision order と selector provenance は維持)、見積 3–4R |
 | GC-5-T3b PTN22-SCALE-HOP | T3a | **scale-covariant 床**: s_n→0 で固定 ρ が消える主縮小 regime(consult #19 の最危険点 1 位)— ρ_n ≍ s_n の core/bubble 分解・rescaled inner chart の carrier floor(s_n 非依存)・bounded-overlap で scale-neutral な有限被覆。statement = §8.24 (TS-2) — **登録 accepted `dfc572b`(R-T3S 7R)** | open(statement 登録済み・証明未着手 — A.5a blocking obligation — T3 集約経由)、見積 5–8R(Sol #22 再見積 6–10R — 従来見積はやや楽観)|
 | GC-5-T3c PTN22-REMEZ-CLOSE | T3b、T3a-1(§8.26 violation_sequence-v2 — T3a-5 以降は **violation_sequence-v2.1**(§8.32 [R-T3A5 R1-03])を読む) | **violation_sequence-v2(fixed_chart \| deep_flat \| scale — §8.26 (RS-3))の各 variant で列-矛盾 schema を実行**(deep_flat / scale の adapter 義務込み)・δ 相殺・**interval-scale Remez 一回払い**(ν ≤ 9 は最終不等式でのみ使用)・C₂₂ = max_{finite routes}[C_geom·(2M_C/m̄_C)·C_Rem]・(PS-9) 出力 | open(A.5a blocking obligation — T3 集約経由)、見積 3–5R(Sol #22 再見積 4–7R)。**注記(2026-11-06)**: 窓位置一様の C₂₂ は未証明で、bubble 族の反証候補あり — §8.51 (C28-2)(C28-3); FW-WITNESS-AUDIT 照合済み(2026-11-10、§8.51 追記 2 — 判定は (PS-3) pairing margin の定義に依存し未確定; statement の形の裁定待ち; consult #29 = §8.53 — q_band 判定の訂正と出口候補の設計記録; packet は §8.56 UNITSTEP-NOGO(accepted `2ec9a0e`)・§8.57 EW4-RAW(accepted `83c1850`)) |
-| GC-5 FR4-S1 | GC-1/2 | c=4 全 topology の exact J^{D_W(4)}-SVD frame、compact floor、tail、Gram、**TN-3(§8.9 比較補題)— GC-5-T1 で解消済み(`906bd1a`)** | open(**注記 2026-11-10**: frame 側の依存の監査は §8.53 追記 FRAME-DEP-AUDIT; SVD frame の要否は consult #30 で確認中 — §8.53 追記(orange 裁定 2)) |
+| GC-5 FR4-S1 | GC-1/2 | c=4 全 topology の exact J^{D_W(4)}-SVD frame、compact floor、tail、Gram、**TN-3(§8.9 比較補題)— GC-5-T1 で解消済み(`906bd1a`)** | open(**注記 2026-11-10**: frame 側の依存の監査は §8.53 追記 FRAME-DEP-AUDIT; SVD frame の要否についての consult #30 の設計記録は §8.58 — 採否は orange) |
 | GC-6 ROUTE4 | GC-4A/B/5 | 全 unit interval がちょうど一つの resolved root route を持つ closed-world coverage | open |
-| GC-7 ENV4/N4 | GC-6 | root-only assembly、T² budget、c=4 補題 N。**c=4 pathfinder 完結点** | open(**注記 2026-11-10**: (E-w) の形の norm 参照の評価は §8.57 EW4-RAW — accepted `83c1850`; frame 側の入力は未供給、経路の裁定は §8.53) |
+| GC-7 ENV4/N4 | GC-6 | root-only assembly、T² budget、c=4 補題 N。**c=4 pathfinder 完結点** | open(**注記 2026-11-10**: (E-w) の形の norm 参照の評価は §8.57 EW4-RAW — accepted `83c1850`; frame 側の入力は未供給、経路の裁定は §8.53; 補題 N の直接の供給経路についての consult #30 の設計記録は §8.58 — 採否は orange) |
 | GC-8 IND | GC-7 | 一般帰納の離散指標と定数 budget(leaf weight・support・valuation/flag の well-foundedness) | open |
 | GC-9 CONFL | GC-8 | 全 rate-tree face の confluent injectivity、multi-scale exact factorization、tail | open |
 | GC-10 PBK-IND | GC-4A/B/8/9 | (w_L, w_R) に関する prepared binary kernel 帰納 | open |
@@ -10387,6 +10387,144 @@ docs/ 差分は §8.56・§8.57、対応する §4 の行と pointer 注記、�
 記述 1)、2R(見積 1–2R 内)。luna の未確認: repo 外の診断 script の再実行、K_R(a, b) の数値; frame 側の入力の供給と経路の選択は本 packet の対象外。
 原文は repo 外(`E:/tmp/wigner-splat-rf-review-20261110/luna-ew4raw-r1.md`、`luna-ew4raw-r2.md`)。
 
+### 8.58 GC-7-DIRECT CONSULT-30 LEMMA-N-DIRECT(補題 N を消去作用素と compactness から直接得る経路 — consult #30 設計記録(Astra)と FRAME-USE-AUDIT(luna)、packet 未起草)
+
+**状態**: 設計記録(packet 未起草)。consult #30(Astra gpt-6-astra xhigh、2026-11-10、read-only、HEAD `0582039`; orange 裁定 2 ① — §8.53 追記)の
+回答と、同時に走らせた read-only 監査 FRAME-USE-AUDIT(luna gpt-6-luna xhigh、同 HEAD)の記録。**本節は何も証明せず、経路も決定しない**(経路の
+採否と各 packet の GO は orange)。相談に出した仮説 H は §8.53 追記(orange 裁定 2)の記載(担当 Claude、未査読)。Astra は consult #28・#29 の
+担当で、自身の過去の推奨と H を検証対象として扱った; 設計の前任 Sol(経路の設計 = consult #7、消去作用素の提案 = consult #25)と査読者 luna は
+別モデル。回答内の区別: 〔確認〕= 本文照合、〔導出〕= Astra の今回の推論・検算、〔推測〕= 見積・提案。行番号は HEAD `0582039` のもの。原文は repo 外
+(`E:/tmp/wigner-splat-rf-review-20261110/astra-consult30-lemman.md`、`luna-frameuse.md`)。
+
+**(C30-1) Q1 単一 cluster、c = 4 — 判定(Astra): H の骨格は正しい。N-pre による次元の確定と、Wronskian から多項式の次数を抑える補足((C30-2))を
+入れれば、補題 N の外部契約を満たせる; PBK と jet-SVD frame はこの結論には必須でない。これは今回の導出であって、一般 c・全 k の受理済み証明の
+宣言ではない。**
+- 次元〔確認 + 導出〕: 閉包文書 §4.3.6 N-pre は有限 m で比例する原子を quotient し r = w を固定する。枠は「V_m の r 本の正規直交基底」と書く
+  (quotient 後に四原子が残れば L0 で r = w = 4; 特定の和の係数が零でも入力 span の原子は削らない)。
+- 箱〔確認 + 導出〕: 閉包文書 §1 の原子・Fock norm・K_{δ,R} は §8.50 (CN-1)・§8.57 (EW-0) の絶対座標の規約と一致し、Π = K_{δ,R}⁴、
+  (a, b) = (1 − δ, R) として §8.41 (RC-4) を適用できる(δ = 1 を含める場合は、(RC-2) が a > 0 を使うので、compactness だけ 0 < a′ < 1 の包含箱で読む)。
+- 同時収束〔確認〕: §8.42 (WL-0)(WL-2) が、V_n の正規直交基底・有限回の部分列抽出・極限の正規直交性と V_* ⊂ ker L_{π_*} を既に述べている。
+  基底の選び方は任意でよく、連続・可測・canonical な選択は要らない〔導出〕。
+- 極限の型〔導出〕: 全原子が ξ* = (A*, B*) に収束すれば L_{π_*} = T_*¹⁵ = e^{q_*}∂¹⁵e^{−q_*}(T_* := ∂ − (A*z + B*))なので、(RC-5) より
+  v_ℓ* = P_ℓ e^{q_*}、deg P_ℓ ≤ 14、P_ℓ ≢ 0(norm 1)。閉包文書の Φ は非正規化原子 e^{q} なので、これは P_ℓΦ(ξ*) の形そのもの; d_ℓ := deg P_ℓ と
+  置ける((N1) は SVD の特異値との対応・次数ラベルの区別・収束速度を要求していない)。
+- (N2)–(N4)〔導出〕: 有限 m の Gram は単位行列; 各ベクトルは箱内の原子の exact 結合で norm 1 なので §8.57 (EW-2) が直接適用でき、閾値は m₀ = 1。
+- padding〔導出〕: 包絡だけなら箱内の任意の原子を係数 0 で補えるが、「極限の作用素が T_* の 15 乗」という議論を使うなら、既存の動く原子を複製して
+  補う(別の極限点を持つ原子を補うと全因子一致にならない)。
+- c ≤ 3〔導出〕: 同じ存在証明になり、(C30-2) と合わせると一 cluster の次数は r = 1, 2, 3 で 0, 2, 5 以下 — FR 文書 §8.1・§9.2 の次数 5 と整合
+  (既存の SVD 枠やその速度評価を再現する主張ではない)。
+
+**(C30-2) Q2 次数上界 — 判定(Astra、導出): 極限空間の全ての多項式について deg P ≤ D_W(r)(r = 4 で 9)が従う。ただし受理済みの「ord ≤ 9」を
+次数と読み替えるだけでは証明にならず、短い代数の補題が要る。**
+- 使う資産〔確認〕: §3.1 (W_c-2)、§8.42 (WL-1)–(WL-3)(§8.43 (JF-1)・§8.44 (QI-5)(QI-6) は jet の単射性・零位数の保証で、多項式の次数は直接
+  述べていない)。
+- 補題の内容〔導出〕: 単一衝突の極限を V_* = e^{q_*}𝒫(dim 𝒫 = r)と書くと、(WL-3) と Q_* = rq_*、および Wr(e^{q}P_1, …, e^{q}P_r) =
+  e^{rq}Wr(P_1, …, P_r) から、Wr(P_1, …, P_r) ≢ 0、deg ≤ C(r,2)。𝒫 の基底を最高次で消去して相異なる次数 0 ≤ e_1 < ⋯ < e_r を持たせると、最高次項の
+  Vandermonde から deg Wr = Σ_i e_i − C(r,2)、したがって e_r ≤ 2C(r,2) − C(r − 1, 2) = r(r + 1)/2 − 1 = D_W(r); 𝒫 の任意の元の次数は e_r 以下。この
+  次数 profile は、任意の正規直交基底の各 d_ℓ とは一致しない(各元の次数の上界としてだけ使う)。
+- 消費者ごとの要求(1 行 1 消費者):
+
+| 消費者 | 次数について要るもの(Astra) |
+|---|---|
+| 一般の補題 N(§5、閉包文書 §4.3.7) | D_W(c) が契約〔確認〕— 14 だけでは未充足、上の補題で充足〔導出〕 |
+| L2a′ / NC-1 | 数値は不要〔確認〕 |
+| L2b / L3 | 有限次数の極限型・独立性・norm 収束; 9 自体は使わない〔確認〕 |
+| 定理 T | §5 の出口は D_W(c) を要求; 閉包文書 §0 の一般の T の本文は質的分類で、有限次数で足りる〔確認〕 |
+| 系 C1 | 実解析性だけ〔確認〕 |
+| 既存の J⁹ / PTN 系 | 9 を jet order・零位数の予算として使用 — 14 への置換はその契約を保たない〔確認〕 |
+
+**(C30-3) Q3 複数 cluster と一般の k — 判定(Astra、導出): 各衝突 cluster の正規直交枠の合併で成立する; 合併全体を正規直交化してはならない
+(異なる指数が混ざり、各極限が一つの PΦ(ξ*) であるという (N1) を失い得る)。**
+- 極限基点の一致で群に分け、有限回の部分列抽出で全群の基底を同時に収束させる; 群内は極限が正規直交なので多項式系が独立、群間は相異なる
+  指数なので N-P1(ii) の L0 の論法で合併全体が独立; N-P1(i) は任意の有限 r に通用する(閉包文書 L:885–910〔確認〕)ので、full Gram の最小固有値に
+  tail 上の下界 λ_*/2 > 0 を得る(異なる有限基点間の内積は一般に 0 へ行かない — N-P4 と同じく full Gram を扱う)。
+- 一般の k では、この粗分割と「相対 gauge が有界な cluster」(閉包文書 §6・NC-3)を区別する: 各 gauge cluster をある K_{δ_c,R_c} に入れてから
+  粗分割し、異なる gauge cluster 間の Gram は norm 収束・unitarity・L1-b で 0 へ向かう(L:1261–1282〔確認〕)。要るのは有限 k ごとの議論で、k 一様の
+  定数は不要。
+
+**(C30-4) Q4 下流の追加要求 — 判定(Astra、確認 + 導出; luna の FRAME-USE-AUDIT と一致): 補題 N の外部契約を経た消費側に、jet-SVD・rate chart・
+衝突速度を追加で要求する箇所は見つからない。**
+- 現行の証明が FR 固有の構成を引用するのは供給側: 閉包文書 N-P5(L:1057–1073)は FR1–FR7 を black box として引用する。H は別の供給証明で
+  あり、「H が FR1–FR7 を証明した」として既存の引用へ差し込むことはできない〔導出〕。
+- NC-1 / L2a′(L:1172–1203)は (N1) による norm 有界性・(N2)・(N3′)(N4)・m ≥ m₀、NC-2 / L2b(L:1214–1240)は極限の独立性・norm 収束・枠係数の
+  有界性(FR4 は (N2) の供給元としてのみ現れる)、NC-3 / L3(L:1247–1282)は gauge 化・(N1)(N2)・L1-b・unitarity、系 C1(L:1415–1416)は実解析性のみ
+  〔確認〕。閉包文書 §4.4(L:1109–1114)と §5(L:1345–1354)の旧 sketch は degree ledger・FR-S4・envelope → tail → norm 収束を名指すので、一般版の
+  接続で供給元を更新する必要がある〔確認 + 導出〕。
+- H が供給しないもの〔導出〕: FR 文書の SVD floor・衝突 scale の冪による tail・Gram = I + O(s_m)・finite chart(FR2)・node kernel(FR5)— いずれも
+  外部 target には不要。generalized atom の gauge 移送は FR 文書 L:284–287 の議論が任意の有限次数に通用する。L2a′ は §8.57 (EW-1) から枠なしでも導ける。
+- **luna FRAME-USE-AUDIT(仮説を伝えず、枠の置換テストの形で依頼)**: 「exact span と (N1)–(N4) だけを満たし、作り方の分からない枠」に置き換えた
+  とき、補題 N が成立した後の消費者(NC-1・NC-2・NC-3・系 C1)に不足する性質は無い(L2a′ は次数の値・jet-degree label を使わない; NC-2 は有限
+  次数を使うが具体値は使わない; NC-3 は (N3′)(N4)・SVD・特異値の床・tail を使わない)〔luna: 確認〕。進まなくなるのは、枠を構成して (N1)–(N4) を
+  証明している箇所(N-P3 の divided difference と W2、N-P4 の pair 移送、N-P5 の FR 引用)— 引用の置換で足り、数学的な前提の不足ではない
+  〔luna: 推論〕— と、**定理 T(k ≤ 3)の次数の具体値**(coarse 3 で ≤ 5、分離系で ≤ 2 — 閉包文書 L:1311–1312; 「何らかの有限次数」からは出ない)
+  〔luna: 確認 + 推論〕。§5 の一般 c の target 行は exact span・r = w を明記していない〔luna: 判定不能〕。
+
+**(C30-5) Q5 一般の c — 判定(Astra、導出): 任意の固定した有限の c に拡張でき、証明の構造は変わらない; 受理済みの文は c = 4 に限られるので、
+新しい packet が要る。**
+- N_c = 2^c − 1、L_c = T_c^{2^{c−1}} ⋯ T_2² T_1(原子 j が自分の因子に達するまでの prefactor 次数は高々 2^{j−1} − 1); monic な N_c 階、
+  deg a_h ≤ N_c − h、核は N_c 次元。定数は C_{J,c} = (Σ_{i=0}^{N_c − 1} i!)^{1/2}、K_{R,c}(a, b) = sup_{π ∈ K_{a,b}^c}‖R_π‖_op で、同じ三角系から同じ形の
+  放射線評価(shift の norm は c に依らず 1 以下)。0 < a < γ < 1 で (RC-2) と同じ S(a, b, γ) による ℱ_γ 有界性、compactness、極限の核所属。
+- 単一衝突では、まず次数 ≤ 2^c − 2、一般の W_c と (WL-1)–(WL-3) の有限 c 版・(C30-2) の補題で D_W(c) に下がる; 最後に (C30-3) の粗分割を
+  組み立てる。要るのは各固定 c で有限な定数だけ(定数の急増は定量性の限界で、存在定理を妨げない)。
+- PBK・(E-d)・(PTN-22) は、局所二窓比較や child certificate 自体を成果として求めるなら別途要る; 調べた N → T → C1 の経路では、envelope / frame 以外の
+  理由でそれらを要する消費は無い〔確認 + 導出〕。L0・一般の W・G6 / G8・L1-b は引き続き要る。
+
+**(C30-6) Q6 packet 列(Astra — 推測; 経路の変更は orange の決定で、相談では実施していない)**:
+
+| 順 | packet と一つの主張 / 契約 | 概算 |
+|---|---|---:|
+| 0 | DIRECT-N-SPEC: 補題 N の外部契約を保ち、直接枠を供給元候補とする route・依存の改訂(§1 / §4 と閉包文書の router を同じ決定へ接続) | 1–2R |
+| 1 | POLY-WR-DEG: (C30-2) の多項式空間の次数補題(任意の有限 r) | 1–2R |
+| 2 | N-DIRECT4: N-pre 後の ≤ 4 原子配置に (N1)–(N4) を満たす枠が存在(単一衝突の核の分類と粗分割の合成を含む) | 1–2R |
+| 3 | AN-c: 一般 c の一括消去作用素(三角系・jet 変換の構造の定義) | 1–2R |
+| 4 | RADIAL-c: 一般 c の norm 参照の大域評価 | 1–2R |
+| 5 | COMPACT-c: 閉箱上の {(π, f) : L_π f = 0, ‖f‖ ≤ 1} の compactness(極限の核所属を含む) | 1–2R |
+| 6 | N-DIRECT-c: 任意の有限 c の補題 N(一般の W の極限保存を証明内で行い、1 と粗分割の合成を消費) | 2–3R |
+| 7 | L2b-k: NC-2 の一般 k 版 | 1–2R |
+| 8 | L3-k: NC-3 の一般 k 版 | 1–2R |
+| 9 | T-k: G6 / G8・L1-b と 7・8 による全有限 k の閉包分類(次数・重みの帳簿つき) | 2–3R |
+| 10 | C1-all-k: 実解析性による半直線台の閉包外性と K_ε^G → ∞ | 1–2R |
+
+累計(Astra): (i) 補題 N(c ≤ 4)3–6R、(ii) 一般の補題 N 8–15R、(iii) 全 k の系 C1 13–24R(採否・修正次第で増える; 一般の L2a′ は必要なら別途
+1–2R で critical path 外)。C1 の最終段は、各固定 k で閉集合 closure(G_k) から ψ までの距離が正であることを使う(k 一様の下界は不要)。
+台帳上の扱い(Astra、導出 — 採用した場合; 1 行 1 扱い):
+
+| 扱い | 対象 |
+|---|---|
+| critical path の外へ | GC-4A.5b / .5c / .6、GC-4B、GC-4C、GC-5-T3(PTN-22、T3b / T3c)、GC-5 FR4-S1、GC-6、GC-8–GC-11、CENTRE-COVER、L8、旧 route producer |
+| 結論を残し供給経路を変更(「不要」として消さない) | GC-7 の N4 完成義務、GC-12 の一般 N → NC → L2b / L3 の接続義務 |
+| 直接利用 | GC-0、一般の W_c、§8.40–§8.42、§8.57、N-pre / N-P1、G6 / G8 / L1-b |
+| 正しい別成果として保持(撤回理由にならない) | P4 / P5 の jet 床・商族の結果、局所 JF₉ / D10 / WE₉、atlas、BORD、TN-3、FR 文書の構成的な c = 3 の証明 |
+| 凍結維持 | 閉包文書 §4.3.4、受理済み本文・受理記録、撤回済みの試行、条件付き・未完の PTN 資産(不要化を誤証明や受理へ読み替えない) |
+
+既存経路との比較(Astra、確認 + 推測): §8.56 (UN-4) の no-go があり、現在の形のままの完成見積は出せない; 修正版でも T3b / T3c だけで従来見積
+10–17R、ほかに kernel・frame・一般化が残る。直接経路は新たな一般化と接続の査読を要するが、未成立の局所比較を解く必要がない。
+
+**(C30-7) Q7 リスク・背景の限定・未検証(Astra)**:
+- **最大リスク**: 実際の原子 span の極限と、大きな消去核を混同し、「ord ≤ 9 だから deg ≤ 9」として次数の契約を誤って検収すること。最安の検査は
+  (C30-2) の最高次数の計算。混同を露呈させる例: 𝒫 = span{1, z, z², z¹⁴ + z³} ⊂ ker ∂¹⁵ は、非零元の零位数が任意の点で高々 4 だが次数 14 の元を持ち、
+  Wr = 12(364z¹¹ + 1) は Wronskian の次数上限 6 を破る — H の反例ではなく、省略してはならない仮定を示す検査。Astra は exact 演算でこの式、次数
+  profile 1,940 通りの算術、一般の消去作用素(c = 1–6、相異 / 全一致 / 部分一致の計 63 件)を確認した(有限検算で、一般証明の代替ではない)。
+- 依頼文の背景への限定: (B1) §5 は D_W(c) 付きの T を出口に掲げるが、閉包文書 §0 の一般の T の本文は質的分類; (B2) §8.57 は frame producer と
+  補題 N(c = 4)を明示的に非主張としており、H はそこを埋める新しい供給証明; (B3) kernel 非依存という監査結果は FR 文書の triple frame の構成に
+  ついて正確で、c ≤ 3 の証明全体には N-P3 の W2 利用という例外がある — また §8.56 は完全 typed な (PS-7) 全体への反例の認定ではない。consult #28・
+  #29 の Astra 自身の推奨も、FR4-S1 が不要という結論までは確立していなかった。
+- 未検証(Astra): 全 accepted packet と外部引用の独立再証明、過去の査読原文と repo 外診断の再実行、完全 typed な (PS-7) witness、K_R の数値・最適
+  定数・sharp な次数、一般 c の fixed-SHA 査読、issue #135 の最新状態、pytest / CI。file 変更・worktree・一時 file・常駐 process は無し。luna の未確認:
+  FR / W / EW / L0 / L1-b / G8 の証明と各査読記録、数学的な正しさ。
+
+**本節の状態と担当 Claude の確認(裁定は orange)**: 設計記録(packet 未起草、本文・受理記録は不変、何も証明していない)。照合したこと:
+(1) §8.42 (WL-0)(WL-2)(L:7874–7899)は、V_n の ℱ-正規直交基底・部分列での norm 収束・極限の正規直交性・V_* ⊂ ker L_{π_*} を受理済みの文として
+持つ; (2) 閉包文書 §1 の Φ(ξ) := e^{½Az² + Bz}(非正規化)と K_{δ,R}、N-P1(i) の「有限なら一般の r でも同文」; (3) (C30-2) の次数の式は、回答を
+読む前に独立に同じ形で導いた(deg Wr = Σ_i e_i − C(r,2) ⟹ e_r ≤ D_W(r)); Astra の例は Wr(1, z, z², z¹⁴ + z³) = 2·(z¹⁴ + z³)‴ = 12(364z¹¹ + 1) と
+手計算で一致; (4) 数値診断(repo 外、証明の代替ではない — `E:/tmp/wigner-splat-lemman-20261110/onb_frame_check.py` / `.out`): 4 原子の衝突列
+4 種(一般 / A のみ / B のみ / 入れ子 2|2)で、Gram–Schmidt の枠は尺度 10⁻¹–10⁻⁴ に沿って norm 収束(隣接する尺度の差は尺度に比例、A のみでは
+尺度の 2 乗に比例)、極限の次数は (0, 1, 2, 3)、A のみで (0, 2, 4, 6)(和 12 = 2C(4,2) — Wronskian の次数上限に到達)、包絡の比は 0.94 以下。
+読み: (a) 補題 N(c ≤ 4)の (N1)(N2) の中核は §8.42 (WL-2) に、(N3′)(N4) は §8.57 に、受理済みの形で既にある。残るのは極限の型の同定・次数の
+補題・粗分割の合成・N-pre との接続(packet 1・2)。(b) 採用すれば §1 の route 決定記録と閉包文書 §4.3.7 の router の改訂(packet 0)が要り、PBK 層と
+FR4-S1 は critical path の外になる(撤回ではない)。(c) 一般の c・全 k は新しい packet 列(3–10)で、今回の相談だけで G1′ / C1 を closed には
+できない。**主張の性格**: 設計記録のみ(複数 LLM の相談と read-only 監査・数値の補助確認; 人間による査読は未実施)。
+
 ## 9. 早期検証実験台帳
 
 | 実験 | 潰す仮説 | 判定量 | state |
@@ -10427,6 +10565,11 @@ PR #179 の brief(`docs/2026-08-19-public-homodyne-data-brief--recorded.md` —
 | R4 | 一般 W 不成立(valuation 爆発) | 低 | GC-1 の上界証明は次数勘定で閉じる見込み(§3)。数値は 3c−4 to 支持 |
 
 ## 11. 版履歴
+
+- v0.29.203(2026-11-10): **§8.58 に consult #30(Astra gpt-6-astra xhigh、read-only、HEAD `0582039`)と FRAME-USE-AUDIT(luna、同 HEAD)を
+  設計記録として追加**(orange 裁定 2 ① — §8.53 追記): 補題 N を消去作用素と compactness から直接得る仮説についての判定と条件、次数上界、複数
+  cluster と一般の k、下流が枠に求める性質、一般の c、packet 列の提案、リスクと未検証(内容は §8.58 (C30-1)–(C30-7))。packet 未起草、本文・
+  受理記録は不変、何も証明していない。§4 の GC-7 行・FR4-S1 行は参照のみ更新。経路の採否と各 packet の GO は orange。
 
 - v0.29.202(2026-11-10): §8.53 に orange 裁定 2(AskUserQuestion)と、相談に出す担当 Claude の仮説(未査読)を追記: 次の一手は
   「Astra に近道を確認」(consult #30、read-only; あわせて luna の下流の本文監査 1 走行)、route 決定記録の改訂は結果を見て 1 回で(未決)、
