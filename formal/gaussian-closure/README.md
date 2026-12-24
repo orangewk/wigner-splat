@@ -8,16 +8,16 @@ The proofs use [Mathlib](https://github.com/leanprover-community/mathlib4). They
 
 | Claim in the document | Lean theorem | File | Differences from the text |
 |---|---|---|---|
-| Lemma 1 | `stepL_blocks`, with `lam_prod_adj` for the link to integrals against test functions | `Basic.lean` | The list of factors is ordered as in the text, but each multiplicity is at least the one in the text (it is computed with `m` where the text has `m − 1`) |
-| Theorem 1 | `ae_eq_zero_of_tendsto_expSum` | `Main.lean` | None |
-| Theorem 2 | `exists_analyticOnNhd_of_tendsto_expSum` | `Analytic.lean` | None |
+| Lemma 1 | `stepL_blocks`, with `lam_prod_adj` for the link to integrals against test functions | `Basic.lean` | The list of factors is ordered as in the text, but each multiplicity is at least the one in the text (it is computed with `m` where the text has `m − 1`). The smaller multiplicities of the text are not formalized |
+| Theorem 1 | `ae_eq_zero_of_tendsto_expSum` | `Main.lean` | Slightly more general: `J` is any nonempty open subset of `I`, and `k` and `m` may be 0 |
+| Theorem 2 | `exists_analyticOnNhd_of_tendsto_expSum` | `Analytic.lean` | `k` and `m` may be 0 |
 | Theorem 1 for a set `Z` of positive measure instead of an interval | `ae_eq_zero_of_tendsto_expSum_of_measure_ne_zero` | `Analytic.lean` | In the text this step is part of the proof of Corollary 3 |
-| Corollary 3, `d = 1` | `notMem_closure_gaussianSums`, `tendsto_approxCost_gaussians`, `approxCost_gaussians_lt_top` | `Gaussian.lean`, `Density.lean` | The text divides the error by the norm of the target; `approxCost` does not. For a fixed nonzero target this only rescales `ε` |
-| Corollary 3, `d = 1`, number defined by the fidelity | `tendsto_fidelityCost_gaussians`, `fidelityCost_gaussians_lt_top`; for states supported in a half-line `tendsto_fidelityCost_gaussians_of_halfLine` | `Gaussian.lean`, `Density.lean` | None |
+| Corollary 3, `d = 1` | `notMem_closure_gaussianSums`, `tendsto_approxCost_gaussians`, `approxCost_gaussians_lt_top` | `Gaussian.lean`, `Density.lean` | The text measures the error relative to the norm of the target, `approxCost` measures the distance itself. For a fixed nonzero target this only rescales `ε` |
+| Corollary 3, `d = 1`, number defined by the fidelity | `tendsto_fidelityCost_gaussians`, `fidelityCost_gaussians_lt_top`; for states supported in a half-line `tendsto_fidelityCost_gaussians_of_halfLine` | `Gaussian.lean`, `Density.lean` | Finiteness is proved for every `ε > 0`, the text takes `0 < ε < 1`. The half-line is `x < 0`, where the state vanishes |
 | Corollary 3, any `d` | `notMem_closure_gaussianSumsD`, `tendsto_approxCost_gaussiansD`, `approxCost_gaussiansD_lt_top` | `Multi.lean`, `Density.lean` | The proof differs: the text argues one coordinate at a time, and the Lean proof shows that the zero set of the limit is invariant under translations up to null sets (`ae_zero_or_ae_ne_zero`). The error is measured as for `d = 1` |
-| Corollary 3, any `d`, number defined by the fidelity | `tendsto_fidelityCost_gaussiansD`, `fidelityCost_gaussiansD_lt_top` | `Multi.lean`, `Density.lean` | None |
+| Corollary 3, any `d`, number defined by the fidelity | `tendsto_fidelityCost_gaussiansD`, `fidelityCost_gaussiansD_lt_top` | `Multi.lean`, `Density.lean` | As for `d = 1` |
 
-Theorem 4, Lemma 5 and the consequences (a), (b), (c2), (c3) and the second half of (d) are not formalized.
+Theorem 4, Lemma 5, the consequences (a), (b), (c2), (c3), the description of the limits for `m = 1` in the first half of (d), and the second half of (d) are not formalized.
 
 ## Definitions that the statements rely on
 
@@ -27,7 +27,7 @@ Lean checks the proofs. Whether the statements say what the document says has to
 - `gaussians`, `gaussiansD d` (`Gaussian.lean`, `Multi.lean`): `exp (a x² + b x)` with `Re a < 0`, and `exp (xᵀ A x + bᵀ x)` with `A` symmetric and `Re A` negative definite.
   The document writes `½ A` for this `A`.
 - `dictSums 𝒜 k` (`Sums.lean`): the elements of `L²` that are linear combinations of `k` functions of the set `𝒜`. Coefficients may be zero.
-- `approxCost G ψ ε`, `fidelityCost G ψ ε` (`Sums.lean`): the least `k` that reaches accuracy `ε`, with values in `ℕ∞`; the value is `⊤` if no `k` does.
+- `approxCost G ψ ε`, `fidelityCost G ψ ε` (`Sums.lean`): the least `k` for which some element of `G k` reaches the accuracy `ε`, with values in `ℕ∞`; the value is `⊤` if there is no such `k`.
 
 ## Build
 
@@ -37,10 +37,35 @@ Lean checks the proofs. Whether the statements say what the document says has to
 
 `Check.lean` prints the axioms that the theorems above use. The versions are pinned: Lean 4.35.0 (`lean-toolchain`) and Mathlib v4.35.0 (`lake-manifest.json`).
 
+## Check the proofs with other checkers
+
+The Lean 4.35.0 toolchain contains six programs that check exported proofs. `leanchecker` and `leanchecker-paranoid` use Lean's own kernel; `lean4lean`, `nanoda`, `con-leche` and `con-ron` are separate implementations.
+On Linux with bubblewrap, `lake check --paranoid` builds the project, exports it and runs all six. That command has not been run for this project.
+On other systems, build the project, export the theorems listed in `Check.lean` with everything they depend on, and run the checkers on the export (bash). Each checker exits with status 0 if it accepts the export:
+
+```
+BIN="$(lean --print-prefix)/bin"
+lake env "$BIN/leanexport" GaussianClosure.Density -- $(sed -n 's/#print axioms //p' GaussianClosure/Check.lean) > closure.ndjson
+"$BIN/leanchecker" --from-export closure.ndjson
+"$BIN/leanchecker-paranoid" --from-export closure.ndjson
+"$BIN/lean4lean" --import closure.ndjson
+"$BIN/con-leche" --verified closure.ndjson
+"$BIN/con-ron" --verified closure.ndjson
+"$BIN/nanoda_bin" nanoda.json
+```
+
+with this `nanoda.json`:
+
+```json
+{"export_file_path": "closure.ndjson", "use_stdin": false, "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"],
+ "unpermitted_axiom_hard_error": true, "nat_extension": true, "string_extension": true}
+```
+
 ## Record of checks
 
 | Date | Check | Result |
 |---|---|---|
 | 2026-12-25 | `lake build`, Windows 11, all files | Completed without errors. No `sorry` in the sources |
 | 2026-12-25 | Axioms of the 17 theorems listed in `Check.lean` | All 17 use only `propext`, `Classical.choice` and `Quot.sound`, the standard axioms of Lean |
-| — | Check of the exported proofs by a second proof checker | Not done |
+| 2026-12-25 | The six checkers above on the export of the 17 theorems with everything they depend on (44,655 theorems), Windows 11 | All six accept. The export contains no axioms other than `propext`, `Classical.choice` and `Quot.sound` |
+| 2026-12-25 | The same six checkers on the export with one proof replaced by the proof of a different theorem | All six reject it |
