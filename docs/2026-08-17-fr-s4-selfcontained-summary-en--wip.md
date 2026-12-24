@@ -78,6 +78,8 @@ FR5/FR7) in the program-internal c=3 FR ledger.
 **Non-claims.** The polynomial-envelope form (E-d) (open, an obligation of general c), the quantified
 completion of Lemma N itself, the closure theorem and Corollary C1, and general c (B2/S4, L2b/L3) — all
 remain open on the closure-draft side.
+(Note, 2026-12-25: for the status of the closure theorem and Corollary C1, see §0 of the
+[direct proof](2026-12-25-gaussian-closure-direct-proof--wip.md), in Japanese.)
 
 ## 4. Proof architecture
 
@@ -203,7 +205,7 @@ All constants assemble in closed form from `(δ,R)` and three uniform kernel con
 
 **Open items:** human review of the entire c=3 FR arc (none has taken place, and no review process
 currently exists), the quantified completion of Lemma N itself, general c ((E-d), B2/S4, L2b/L3), and
-Corollary C1. This note claims none of them.
+Corollary C1 (see the note in §3). This note claims none of them.
 
 ## 8. Where the full proofs live
 

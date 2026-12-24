@@ -16,6 +16,12 @@ fixed-SHA 査読 + 数値診断のみ — 人間による査読は未実施。�
 orange が採用(AskUserQuestion 確認済み)。執筆場所 = 本新文書 + closure §4.3.7 router
 (accepted 済み c=3 FR 文書へは継ぎ足さない)。
 
+**route 決定記録(2026-12-25)**: 閉包定理の主定理(一般の k)・系 C1・系 C3 は
+[消去作用素による直接証明](2026-12-25-gaussian-closure-direct-proof--wip.md)で扱う(提案 = 担当 Claude、承認 = orange)。
+同証明は G1′ と本 program の成果を使わないので、§4 の open 行はこれらの主張の critical path から外れる。
+受理済みの本文と受理記録は変えない。open 行は撤回も中止もしていない(再開の判断は orange)。下の go/no-go 規則が
+発動したかどうかは決めていない。
+
 **route の要点**:
 - 純粋な「全節点 binary 化 + K2 拡張一本」は**不成立**(Sol 反例: 周波数微分 0, M, 2M の
   等間隔 3 点は「子内部幅 ≪ 子間 gap」の安定 2 分割層を持たない — 組合せ的 binary 化は
@@ -149,6 +155,8 @@ V ≢ 0 を L0 非依存の場合分けで示しており、本補題の (W_c-3)
 (confluent 版 — GC-9)。|A| < 1 での norm 評価。人間による査読は未実施。
 
 ## 4. GC packet 台帳(state は fail-closed)
+
+> **注記 2026-12-25**: open 行の位置づけは §1 の route 決定記録(2026-12-25)を参照。
 
 | packet | 依存 | 出力・受理条件 | state |
 |---|---|---|---|
@@ -10565,6 +10573,8 @@ PR #179 の brief(`docs/2026-08-19-public-homodyne-data-brief--recorded.md` —
 | R4 | 一般 W 不成立(valuation 爆発) | 低 | GC-1 の上界証明は次数勘定で閉じる見込み(§3)。数値は 3c−4 to 支持 |
 
 ## 11. 版履歴
+
+- v0.29.204(2026-12-25): §1 に route 決定記録(2026-12-25)を追加し、§4 の冒頭に参照を置いた。本文・受理記録・各行の state は不変。
 
 - v0.29.203(2026-11-10): **§8.58 に consult #30(Astra gpt-6-astra xhigh、read-only、HEAD `0582039`)と FRAME-USE-AUDIT(luna、同 HEAD)を
   設計記録として追加**(orange 裁定 2 ① — §8.53 追記): 補題 N を消去作用素と compactness から直接得る仮説についての判定と条件、次数上界、複数

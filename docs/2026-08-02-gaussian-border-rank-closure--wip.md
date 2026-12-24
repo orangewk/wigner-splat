@@ -1,6 +1,11 @@
-# ガウス border rank 閉包定理 — ドラフト v1.9.5(k≤3 縦一本 = G 条件なしの draft 完全体・人間査読未実施)
+# ガウス border rank 閉包定理 — ドラフト v1.9.6(k≤3 縦一本 = G 条件なしの draft 完全体・人間査読未実施)
 
-日付: 2026-08-02(v1.9.5 = 2026-08-18)/ 著者: 本線 / status: **wip(draft PR #178。検証は複数 LLM の fixed-SHA 査読 + 数値診断のみ — 人間による査読は未実施)**
+日付: 2026-08-02(v1.9.6 = 2026-12-25)/ 著者: 本線 / status: **wip(draft PR #178。検証は複数 LLM の fixed-SHA 査読 + 数値診断のみ — 人間による査読は未実施)**
+
+> **v1.9.6 changelog(一般の k の証明本文の移動、2026-12-25)**: 主定理(一般の k)・系 C1・系 C3 の証明本文の場所を
+> [消去作用素による直接証明](2026-12-25-gaussian-closure-direct-proof--wip.md)へ移した(orange 承認 2026-12-25)。主張の範囲と査読の状態は同文書 §0 の表、
+> 本ファイルの主張との対応は同 §8 を参照。本ファイルの経路(補題 N → L2b / L3 → §7)は、本文も受理記録も変えていない。
+> 本ファイルが一般の k の主定理・系 C1・系 C3 を「条件付き・未確立」「open」と書く箇所は、この経路での状態を指す。
 
 > **v1.9.5 changelog(G8 閉鎖 = k≤3 完全体、2026-08-18)**: §9.1(G8 packet — 変換則
 > (G8-a/b)・推移性閉形 (G8-c)・強連続性 (G8-d)・位相固定連続 gauge section (G8-e)・
@@ -157,6 +162,7 @@
 > **例外(v1.9)**: 確定成果 K2・E・C′・L2a′(c=2) は独立成果ドラフト
 > [2026-08-08-quadratic-phase-turan-K2.md](2026-08-08-quadratic-phase-turan-K2.md) が authoring location
 > (§4.3.4 は凍結スナップショット)。
+> **例外(v1.9.6)**: 主定理(一般の k)・系 C1・系 C3 の証明本文は [直接証明](2026-12-25-gaussian-closure-direct-proof--wip.md) が authoring location。
 
 > **v1.1 changelog(査読 2026-08-02 対応)**:
 > 1. **共変 gauge 化による再構成**(blocking 2 対応): affine metaplectic 群のパラメタ空間への推移的作用を §1.5 に導入。
@@ -182,6 +188,8 @@
 旧次数帳簿に依存した t≥2 の偶数側 equality と奇数側 lower bound は撤回。F3′ は明示的に
 `κ^G_border(|5⟩)≤3` を与える。その他の sharp 値は再導出待ち。
 **系 C3(条件付き・未確立)**: κ^G(ψ) < ∞ ⟺ ψ が上記指数多項式型 — C–C Thm 8 のガウス辞書版(質的)。
+
+> **注記(v1.9.6)**: 本節の主定理・系 C1・系 C3 と系 C2 の下界について、一般の k の証明は [直接証明](2026-12-25-gaussian-closure-direct-proof--wip.md) §8 の対応表を参照。
 
 ---
 
@@ -1103,6 +1111,7 @@ N-P1〜N-P4 と、FR 文書の program 内 acceptance(FR1–FR7、複数 LLM 査
   本節は状態を複製しない。
 - §4.3.5(K_c kernel program)は fallback route として凍結保存(B1/G/As/S1–S3 の
   部分資産は PBK 側でも参照され得る)。
+- **注記(v1.9.6)**: 2026-12-25 の route 決定は GC 文書 §1 を参照。
 
 ### 4.4 Gram 一様可逆性と L2a の結論(**補題 N 条件付き**)
 
@@ -1555,7 +1564,7 @@ U_m = e^{iφ₀,m}D(β_m)S(ζ_m)R(φ_m) のパラメタが有界(コンパクト
 
 | # | 箇所 | 内容 | 状態 |
 |---|---|---|---|
-| G1′ | §4.3 補題 N | c=2 K2/C′/L2a′は独立文書へ移管済み(査読statusは同文書のcanonical R-K2欄参照)。c=3 は plain FR-S1′ + nested FR-S1″ が R-A′/R-A″ PASS。c=3 FR-S4 は FR 文書 §10 program 内で全 packet accepted(R-S4C R3 PASS `b6bbe01`、(E-w) 経由。人間による査読は未実施 — 査読体制は複数 LLM のみ)。**c≤3 特化版の量化・証明は §4.3.6 の N-P0〜N-P5 が全て accepted(R-NP5 R1 PASS `ef9d463`)で program 内完結**。消費側の c≤3 接続は §4.4.1 NC program: NC-0 監査 + NC-1/NC-2/NC-3 accepted(L2a′(c=3)、L2b/L3 の k≤3 置換 = 旧 D1 解消)、NC-4 は同節台帳参照。**残余 = ①一般 c の (E-d)・B2+(F1)/S4 ②一般 k の L2b/L3(k≤3 は置換済み)③G8 清書(k≤3 経路の残条件、拡張 scope。G6 は accepted `5d64f36` で閉鎖)** → ③は G8 accepted `dc76258` で閉鎖。①は 2026-08-18 に一般 c program(GC、§4.3.7 router — PBK route)として着工。 | **open(一般 c の主 blocker — GC program 進行中)** |
+| G1′ | §4.3 補題 N | c=2 K2/C′/L2a′は独立文書へ移管済み(査読statusは同文書のcanonical R-K2欄参照)。c=3 は plain FR-S1′ + nested FR-S1″ が R-A′/R-A″ PASS。c=3 FR-S4 は FR 文書 §10 program 内で全 packet accepted(R-S4C R3 PASS `b6bbe01`、(E-w) 経由。人間による査読は未実施 — 査読体制は複数 LLM のみ)。**c≤3 特化版の量化・証明は §4.3.6 の N-P0〜N-P5 が全て accepted(R-NP5 R1 PASS `ef9d463`)で program 内完結**。消費側の c≤3 接続は §4.4.1 NC program: NC-0 監査 + NC-1/NC-2/NC-3 accepted(L2a′(c=3)、L2b/L3 の k≤3 置換 = 旧 D1 解消)、NC-4 は同節台帳参照。**残余 = ①一般 c の (E-d)・B2+(F1)/S4 ②一般 k の L2b/L3(k≤3 は置換済み)③G8 清書(k≤3 経路の残条件、拡張 scope。G6 は accepted `5d64f36` で閉鎖)** → ③は G8 accepted `dc76258` で閉鎖。①は 2026-08-18 に一般 c program(GC、§4.3.7 router — PBK route)として着工。 | **open(一般 c の主 blocker — GC program 進行中)**(注記 v1.9.6: 直接証明は本項を使わない — 冒頭の changelog を参照) |
 | G2 | L1 符号 | 査読提供の不等式で閉鎖 | **closed(v1.1)** |
 | G3 | 脱出混在 | gauge 化再構成で場合分け自体が消滅(再査読で blocking 2 は resolve 判定、前提 = 補題 N + G8) | **closed(v1.1、再査読確認済み)** |
 | G4 | C2 quantitative | F3′ により旧次数下界を撤回。t≥2 の偶奇 sharp 値を再導出(|5⟩は上界 3) — C1 に影響なし | open(副産物) |
@@ -1572,7 +1581,7 @@ accepted(`5d64f36`)、G8(拡張 scope)も §9.1 完全清書で accepted(`dc7625
 **`T_{k≤3}`/`C1_{k≤3}`(§4.4.1.4)の参照補題は全て program 内 accepted — k≤3 の縦一本は
 G 条件なしの証明ドラフト完全体**。地位はあくまで**証明ドラフト**(検証は複数 LLM の
 fixed-SHA 査読 + 数値診断のみ — 人間による査読は未実施。外部査読体制は現存しない)。
-G4–G5 は副産物のみ。
+G4–G5 は副産物のみ。(注記 v1.9.6: 一般の k は冒頭の changelog を参照。)
 
 ---
 
@@ -1582,7 +1591,7 @@ G4–G5 は副産物のみ。
    #178 へ承継 — 2026-08-16。χ_G 証明と同一基準)— orange 裁定 2026-08-02
 2. 査読 1 巡目(blocking 2 件)→ v1.1 対応 → 再査読: blocking 2 = resolve / **blocking 1 = 未解消
    (旧 N3 への反例)**。v1.2 = (N3)→(N3′) 差し替え + 補題 N を「主張 + 部分的構成」に降格 + §9.6 表記修正。
-3. **現在の主 blocker = G1′**: c = 2 kernel(K2)と c 一様 chaining(C′)は、他の open 補題に
+3. **現在の主 blocker = G1′**(注記 v1.9.6: 本ファイルの経路について。冒頭の changelog を参照): c = 2 kernel(K2)と c 一様 chaining(C′)は、他の open 補題に
    依存しない独立成果ドラフトへ移管済み(査読statusは独立文書 K2 のcanonical R-K2欄参照)。
    v1.8 で一般 c は 3 段アーキテクチャ(§4.3.5)に帰着 — **数学的 open は
    B2(block 非相殺)+(F1)のみ**。ほかに L2b/L3 の補題 N 枠依存の置換執筆(D1)。閉じるまで
