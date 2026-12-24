@@ -1,6 +1,6 @@
 # ガウス k 項和の L² 閉包 — 消去作用素による直接証明
 
-日付: 2026-12-25(v0.3.1)/ 証明: Claude Opus 5.6(担当 session)/ status: **wip — 証明ドラフト(draft PR #178)。人間による査読は未実施**
+日付: 2026-12-25(v0.3.2)/ 証明: Claude Opus 5.6(担当 session)/ status: **wip — 証明ドラフト(draft PR #178)。人間による査読は未実施**
 
 k 個以下のガウス関数の和で L² の誤差をいくらでも小さくできる関数は、「多項式 × ガウス関数」の有限和に限られ、その多項式の次数は k で決まる
 値以下になる(定理 4; すべての k とすべての変数の数 d)。逆に、「多項式 × ガウス関数」のどの有限和も、十分大きい k でこれに当たる(帰結 (a))。
@@ -237,21 +237,35 @@ Bargmann 変換は、L²(ℝ) から Bargmann–Fock 空間 ℱ(重み π^{−1}
 
 ## 9. 先行研究
 
-検索した範囲(2026-12-24 と 12-25 の web 検索)では、定理 1(m ≥ 2)・定理 4 と同じ主張を書いた文献は見つからなかった。網羅的な調査ではない。
+調べた範囲: 2026-12-24 と 12-25 の web 検索、下の表の文献、および Schmidt 1970・Kammler 1973・Kammler 1974 を引用する論文の一覧(OpenAlex、2026-12-25 の時点で
+29 件・13 件・3 件)の題名。この範囲では、定理 1(m ≥ 2)・定理 4 と同じ主張を書いた文献は見つからなかった。網羅的な調査ではない。
+ガウス関数の幅を固定した場合の分類は、2026 年の 3 本(表の Cottier–Chabaud、Fernández、Fernández–Zuazua)が示している。
 
 | 文献 | 扱う対象 | 本稿との関係 | 読んだ資料 |
 |---|---|---|---|
-| E. Schmidt, *Zur Kompaktheit bei Exponentialsummen*, J. Approx. Theory 3 (1970) 445–454 | 次数の上限 n を固定した実指数の和 Σ_iP_ie^{λ_ix}(m = 1; Σ_i(1 + deg P_i) ≤ n)。区間上の一様ノルムで有界な列は、内側の各閉区間で、同じ上限を満たす和に一様収束する部分列を持つ | **定理 1・2 の証明 (1)(2) の原型**: 消去する作用素を、発散する λ で割って極限を取る。m = 1 では作用素が定数係数で互いに可換なので、作用させる順序の問題は起きない | [J. Werner の講義録](https://num.math.uni-goettingen.de/werner/app.pdf) §6.1 の Satz 6.1.7 と証明。原論文は未確認 |
+| E. Schmidt, *Zur Kompaktheit bei Exponentialsummen*, J. Approx. Theory 3 (1970) 445–454 | 実係数の多項式と実指数による和 Σ_iP_ie^{λ_ix}(m = 1)で、Σ_i(1 + deg P_i) ≤ n のもの。[a, b] 上の一様ノルムで有界な列は、内側の各閉区間で、同じ形の和に一様収束する部分列を持つ(Satz 2) | **定理 1・2 の証明 (1)(2) の原型**: Lemma 3 の証明は、消去する作用素の因子のうち λ_i が発散するものを D/λ_i − 1 に正規化して極限を取る。m = 1 では作用素が定数係数で互いに可換なので、作用させる順序の問題は起きない。収束する部分列を取り出す部分(Satz 1)は、実指数の和の零点の個数を使う。本稿は収束を仮定するので、この部分は要らない | 本文 |
 | C. de Boor, [*On the approximation by γ-polynomials*](http://ftp.cs.wisc.edu/Approx/gamma.pdf) (1969) | 1 個の実パラメータ t ∈ [a, b] で動く γ(t) の n 項和。節点 t_i ごとに導関数 γ^{(j)}(t_i)(0 ≤ j ≤ m_i)まで許し、Σ_i(m_i + 1) = n と数えた和の全体が、強閉包に等しいことを示す(§2 の Theorem (3); γ が C^{n−1} で、そのような節点の取り方のどれについても、現れる導関数が一次独立という仮定の下) | 幅と中心のように 2 個以上の複素パラメータが動く場合は扱わない | 本文 |
-| D. W. Kammler, *Existence of best approximations by sums of exponentials*, J. Approx. Theory 9 (1973) 78–90 | 定数係数の n 階線形同次微分方程式の解で、特性多項式の根が閉集合 S ⊂ ℂ に入るもの(m = 1、複素指数)の全体から、L^p[0, 1](1 ≤ p ≤ ∞)の最良近似が存在すること | 二次の指数は扱わない | 同じ著者の学位論文の要旨([*Abstracts of Four Theses in Numerical Analysis*, University of Michigan (1972)](https://hdl.handle.net/2027.42/7466))。論文は未確認 |
+| D. W. Kammler, *Existence of best approximations by sums of exponentials*, J. Approx. Theory 9 (1973) 78–90 | 定数係数の n 階線形同次微分方程式の解で、特性多項式の根が S ⊂ ℂ に入るもの(m = 1、複素指数)の全体 V_n(S)。L^p[0, 1](1 ≤ p ≤ ∞)のどの関数にも V_n(S) からの最良近似があることは、S が閉集合であることと同値(Theorem 2) | 証明の方法が違う: 指数の実部と虚部の発散のしかたで列を 3 種類の和に分け、それぞれの有界性を n の帰納法で示す(Lemma 2)。二次の指数は扱わない | 本文 |
+| R. P. Gosselin, *On some nonlinear spaces of approximating functions*, J. Approx. Theory 40 (1984) 333–342 | 正の連続関数 F を 1 つ固定し、F(αx)P(x)(α は実数、deg P ≤ n)の全体が、C[a, b] の各関数の最良近似を含むための条件 | 項は 1 つで、中心は固定 | 本文(§1 と Theorem 1) |
 | F. Cottier, U. Chabaud, [arXiv:2604.00766](https://arxiv.org/abs/2604.00766) | 項数の上限を固定して、コヒーレント状態(幅は固定)の和で任意の精度まで近似できる 1 モード状態の完全な特徴づけ(Theorem 2・8) | 証明の手法を変えて、近似 Gaussian rank の下界を得られるかを問いとして挙げている(§1.2) | 本文 |
+| D. Fernández, [arXiv:2610.06770](https://arxiv.org/abs/2610.06770) | 1 変数で、実数値関数 K(K ≠ 0、K ∈ H^{m+P−1}(ℝ))を 1 つ固定し、その平行移動の P 項和(中心と係数は実数)の全体。H^m(ℝ) での強閉包は Σ_qΣ_{r<ν_q}w_{q,r}K^{(r)}(x − b_q)、Σ_qν_q ≤ P の全体に等しく、弱収束の極限も同じ形(Theorem 3.2) | 幅が固定で中心が実数の場合。K がガウス関数なら多項式の次数は ν_q − 1 以下で、ν_q ≥ 2 では定理 4 の上界より小さい | 本文(Theorem 3.2 と、幅に触れる箇所) |
+| D. Fernández, E. Zuazua, [arXiv:2612.04331](https://arxiv.org/abs/2612.04331) | 任意の次元 d で、幅を固定した等方的なガウス関数 G の平行移動の P 項和(中心と係数は実数)の全体。H¹(ℝ^d) での閉包の 0 でない元は Σ_qp_q(∂)G(x − b_q) と一意に書け、p_q とその偏導関数の全体が張る空間の次元の和は P 以下(Proposition 2.3)。d = 2 では、この条件が必要十分(Proposition 2.4) | 幅が固定で中心が実数の場合。多項式の次数の条件は定理 4 より強い。幅が動く場合は扱わない | 本文(§1・§2・§5) |
+| E. Zuazua, [arXiv:2606.04018](https://arxiv.org/abs/2606.04018) | 分散を固定したガウス関数の P 項和の全体は、P ≥ 2 なら H¹(ℝ^d) で閉じていない(Proposition 4.1) | 分散も動かす場合は別の退化が生じるが、そこでは解析しない、と書いている(Remark 3.1)。定理 4 は、分散と中心がどちらも動く場合を扱う | 本文(§3・§4・§9) |
 | U. Chabaud, D. Markham, F. Grosshans, [arXiv:1907.11009](https://arxiv.org/abs/1907.11009)(Phys. Rev. Lett. 124, 063605 (2020)) | stellar rank が有限の 1 モード純粋状態は、生成演算子の多項式を 1 個のガウス状態に作用させたもの(Theorem 2・4)。stellar rank が N 以下の状態の集合はトレースノルムで閉じている(Theorem 5) | 帰結 (a) の d = 1 の状態は、stellar rank が有限の状態の有限個の重ね合わせである。ガウス状態の個数を固定した和の閉包は扱わない | 本文 |
 | F. Wei, K.-W. Wu, Z. Liu, Z.-W. Liu, [arXiv:2610.02172](https://arxiv.org/abs/2610.02172) | border Gaussian rank の定義(Definition 7)と、テンソル冪についての指数的な下界 | f の border Gaussian rank は、本稿の記号で min{k : f ∈ closure(G_k)}。\|1⟩ の値 2 も示されている。有限の値を持つ状態の分類は見当たらない | 本文(「border」を含む箇所) |
 | O. Reardon-Smith, [arXiv:2610.03699](https://arxiv.org/abs/2610.03699) | Fock 状態をコヒーレント状態の和で近似するときの個数 Π_j(1 + m_j) | 幅が固定の場合 | 本文(「border」を含む箇所) |
 | D. Darrow, [arXiv:2612.31705](https://arxiv.org/abs/2612.31705) | 直線上の関数を N 個のガウスで一様近似するときの誤差の減り方 | 誤差の速さを扱い、極限の分類は扱わない。Lemma 5.5 は、(実係数の多項式)×(固定したガウス関数) を、中心か幅の差分で固定個数のガウス関数の極限として得る(帰結 (a) の ⇐ と同じ手法) | 本文(閉包・極限に触れる箇所) |
 
-読めていないもの: Schmidt 1970 と Kammler 1973 の論文本文、D. Braess, *Nonlinear Approximation Theory* (Springer, 1986)、
-R. P. Gosselin, *Nonlinear approximation using rapidly increasing functions*, Constr. Approx. 2 (1986) 253–261(要旨の冒頭だけ確認)。
+指数が 1 次の場合だけを扱うことを要旨で確認したもの: D. W. Kammler, J. Approx. Theory 11 (1974) 143–148 と 21 (1977) 215–223(どちらも多変数)、G. Welker, J. Approx. Theory 33 (1981) 281–287。
+
+読めていないもの:
+
+- L. Eichner, *Existence of best nonlinear L_p-approximations*, Numer. Funct. Anal. Optim. 2 (1980) 421–439。確認したのは要旨だけ。要旨によると、線形微分方程式の解の全体の和集合による近似について、
+  コンパクト性と最良近似の存在を示す。変数係数の方程式を含むなら、定理 2 の証明 (1)(2) と重なる可能性がある。
+- K.-H. Hoffmann, M. Klostermair, *Approximationen mit Lösungen von Differentialgleichungen*, Approximation Theory (Lecture Notes in Mathematics, 1976) 237–273。確認したのは題名だけ(Eichner 1980 が引用している)。
+- R. P. Gosselin, *Nonlinear approximation using rapidly increasing functions*, Constr. Approx. 2 (1986) 253–261。確認したのは要旨の一部だけ。1 つの関数 F を伸縮したものと多項式の積の和 Σ_jF(α_jx)P_j(x) の全体が、
+  F の増加が十分に速いとき、C[0, 1] の各関数の最良近似を含むことを示す。
+- D. Braess, *Nonlinear Approximation Theory* (Springer, 1986)。
 
 ## 10. 検証の記録
 
@@ -276,6 +290,8 @@ R. P. Gosselin, *Nonlinear approximation using rapidly increasing functions*, Co
 
 ## 11. 版履歴
 
+- v0.3.2(2026-12-25): §9 だけを更新した。Schmidt 1970 と Kammler 1973 を本文で確認して行を書き直し、Gosselin 1984 と、幅を固定した場合を扱う 2026 年の 3 本の行を追加し、読めていないものの一覧に Eichner 1980 と Hoffmann–Klostermair 1976 を加えた。
+  主張と証明は v0.3 と同じ。
 - v0.3.1(2026-12-25): v0.3 の固定 SHA(`0248ed5`)での査読の判定を §0 と §10 に記録し、§0 の補題 1 の Lean の列、帰結 (b3)、§9、README の字句を補った。主張と証明は v0.3 と同じ。
 - v0.3(2026-12-25): v0.2 の固定 SHA での査読 2 件を反映した。K_ε の定義を Lean と同じ形(その精度に達する和がある)に変更、§0 の (b2)(b3) を分割して (d) の Lean の列を限定、
   §8 の系 C2 の行と §9 の 3 行を訂正、Kammler の行を追加、§6 (8)・§6.1・帰結 (a)(b3) に理由を追記。証明の筋は v0.2 と同じ。
