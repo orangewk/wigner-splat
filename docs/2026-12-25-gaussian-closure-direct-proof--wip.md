@@ -1,6 +1,6 @@
 # ガウス k 項和の L² 閉包 — 消去作用素による直接証明
 
-日付: 2026-12-25(v0.3)/ 証明: Claude Opus 5.6(担当 session)/ status: **wip — 証明ドラフト(draft PR #178)。人間による査読は未実施**
+日付: 2026-12-25(v0.3.1)/ 証明: Claude Opus 5.6(担当 session)/ status: **wip — 証明ドラフト(draft PR #178)。人間による査読は未実施**
 
 k 個以下のガウス関数の和で L² の誤差をいくらでも小さくできる関数は、「多項式 × ガウス関数」の有限和に限られ、その多項式の次数は k で決まる
 値以下になる(定理 4; すべての k とすべての変数の数 d)。逆に、「多項式 × ガウス関数」のどの有限和も、十分大きい k でこれに当たる(帰結 (a))。
@@ -15,12 +15,12 @@ k 個以下のガウス関数の和で L² の誤差をいくらでも小さく�
 
 | 主張 | 節 | 変数の数 d | 項数 k | 和の項 | 収束の意味 | 固定 SHA での査読(記録は §10) | Lean 4([対応表](../formal/gaussian-closure/README.md)) |
 |---|---|---|---|---|---|---|---|
-| 補題 1 | §2 | 1 | 任意 | (多項式)·e^{多項式}、次数の上限は固定 | 恒等式 | v0.1: ACCEPT 2 件。v0.2: 未 | 形式化した |
-| 定理 1 | §3 | 1 | 任意 | 同上 | 開区間上の 𝒟′ 収束、極限は L¹_loc | v0.1: ACCEPT 2 件。v0.2: 未 | 形式化した |
-| 定理 2 | §4 | 1 | 任意 | 同上 | 同上 | v0.1: ACCEPT 2 件。v0.2: 未 | 形式化した |
-| 系 3 | §5 | 任意 | 任意 | ガウス | L² ノルム | v0.1: ACCEPT 2 件。v0.2: 未 | 形式化した |
-| 定理 4 | §6 | 任意 | 任意 | ガウス | L² 弱収束 | v0.1: ACCEPT 1 件、REQUEST_CHANGES 1 件。v0.2: 未 | なし |
-| 補題 5 | §6.1 | 1 | 3 以下 | ガウス | L² ノルム | v0.2 で追加: 未 | なし |
+| 補題 1 | §2 | 1 | 任意 | (多項式)·e^{多項式}、次数の上限は固定 | 恒等式 | v0.3: ACCEPT 2 件 | 形式化した(作用素を重ねる回数は本稿の M_i 以上) |
+| 定理 1 | §3 | 1 | 任意 | 同上 | 開区間上の 𝒟′ 収束、極限は L¹_loc | v0.3: ACCEPT 2 件 | 形式化した |
+| 定理 2 | §4 | 1 | 任意 | 同上 | 同上 | v0.3: ACCEPT 2 件 | 形式化した |
+| 系 3 | §5 | 任意 | 任意 | ガウス | L² ノルム | v0.3: ACCEPT 2 件 | 形式化した |
+| 定理 4 | §6 | 任意 | 任意 | ガウス | L² 弱収束 | v0.3: ACCEPT 2 件 | なし |
+| 補題 5 | §6.1 | 1 | 3 以下 | ガウス | L² ノルム | v0.3: ACCEPT 2 件 | なし |
 | 帰結 (a) | §7 | 任意 | 十分大きい k | ガウス | L² ノルム | 定理 4 と同じ | なし |
 | 帰結 (b1) | §7 | 1 | 任意 | ガウス | L² ノルム | 定理 4 と同じ | なし |
 | 帰結 (b2) | §7 | 1 | 3 以下 | ガウス | L² ノルム | 補題 5 と同じ | なし |
@@ -207,7 +207,7 @@ S, T ≥ 1 を、小さい ε について |s_2|, |s_3| ≤ S、|t_3|, |μ| ≤ 
   (b2) k ≤ 3 なら、closure(G_k) は、定理 4 の形(Σ_cm_c ≤ k、deg P_c ≤ m_c(m_c + 1)/2 − 1 を満たす)で書ける f の全体に等しい(⊂ は定理 4、⊃ は補題 5 と
   closure(G_l) + closure(G_m) ⊂ closure(G_{l+m}))。
   (b3) h_n ∈ closure(G_k) となる最小の k は、n = 0, 1, 2, 3, 4, 5, 6 の順に 1, 2, 2, 3, 3, 3, 4。これより小さい k は (b1) が除く。n ≤ 5 の達成は補題 5。n = 6 の達成:
-  e^{½Ax²} の A に関する i 階の差分商(i = 0, …, 3)は、同じ 4 点での値の一次結合で、4 点を −1 に近づけると (x²/2)^ie^{−x²/2}/i! に L² で収束する。
+  e^{½Ax²} の A に関する i 階の差商(divided difference; i = 0, …, 3)は、4 点のうち先頭の i + 1 点での値の一次結合で、4 点を −1 に近づけると (x²/2)^ie^{−x²/2}/i! に L² で収束する。
   h_6 は (x² の 3 次式)·e^{−x²/2} なので、この 4 つの一次結合になる。
   (n = 5 の達成には、[三原子 FR 仕様 §7 の F3′](2026-08-10-three-atom-block-frame-preparation--wip.md)で β ↓ 0 とする別の 3 項の列もある。)
 - **(c)** 次の f はどの closure(G_k) にも入らない。
@@ -242,15 +242,16 @@ Bargmann 変換は、L²(ℝ) から Bargmann–Fock 空間 ℱ(重み π^{−1}
 | 文献 | 扱う対象 | 本稿との関係 | 読んだ資料 |
 |---|---|---|---|
 | E. Schmidt, *Zur Kompaktheit bei Exponentialsummen*, J. Approx. Theory 3 (1970) 445–454 | 次数の上限 n を固定した実指数の和 Σ_iP_ie^{λ_ix}(m = 1; Σ_i(1 + deg P_i) ≤ n)。区間上の一様ノルムで有界な列は、内側の各閉区間で、同じ上限を満たす和に一様収束する部分列を持つ | **定理 1・2 の証明 (1)(2) の原型**: 消去する作用素を、発散する λ で割って極限を取る。m = 1 では作用素が定数係数で互いに可換なので、作用させる順序の問題は起きない | [J. Werner の講義録](https://num.math.uni-goettingen.de/werner/app.pdf) §6.1 の Satz 6.1.7 と証明。原論文は未確認 |
-| C. de Boor, [*On the approximation by γ-polynomials*](http://ftp.cs.wisc.edu/Approx/gamma.pdf) (1969) | 1 個の実パラメータ t ∈ [a, b] で動く γ(t) の n 項和。節点 t_i ごとに導関数 γ^{(j)}(t_i)(0 ≤ j ≤ m_i)まで許し、Σ_i(m_i + 1) = n と数えた和の全体が、強閉包に等しいことを示す(§2 の Theorem (3); γ が C^{n−1} で、現れる導関数が一次独立という仮定の下) | 幅と中心のように 2 個以上の複素パラメータが動く場合は扱わない | 本文 |
-| D. W. Kammler, *Existence of best approximations by sums of exponentials*, J. Approx. Theory 9 (1973) 78–90 | 定数係数の n 階線形同次微分方程式の解で、特性多項式の根が閉集合 S ⊂ ℂ に入るもの(m = 1、複素指数)の全体から、L^p[0, 1] の最良近似が存在すること | 二次の指数は扱わない | 同じ著者の学位論文の要旨([*Abstracts of Four Theses in Numerical Analysis*, University of Michigan (1972)](https://hdl.handle.net/2027.42/7466))。論文は未確認 |
+| C. de Boor, [*On the approximation by γ-polynomials*](http://ftp.cs.wisc.edu/Approx/gamma.pdf) (1969) | 1 個の実パラメータ t ∈ [a, b] で動く γ(t) の n 項和。節点 t_i ごとに導関数 γ^{(j)}(t_i)(0 ≤ j ≤ m_i)まで許し、Σ_i(m_i + 1) = n と数えた和の全体が、強閉包に等しいことを示す(§2 の Theorem (3); γ が C^{n−1} で、そのような節点の取り方のどれについても、現れる導関数が一次独立という仮定の下) | 幅と中心のように 2 個以上の複素パラメータが動く場合は扱わない | 本文 |
+| D. W. Kammler, *Existence of best approximations by sums of exponentials*, J. Approx. Theory 9 (1973) 78–90 | 定数係数の n 階線形同次微分方程式の解で、特性多項式の根が閉集合 S ⊂ ℂ に入るもの(m = 1、複素指数)の全体から、L^p[0, 1](1 ≤ p ≤ ∞)の最良近似が存在すること | 二次の指数は扱わない | 同じ著者の学位論文の要旨([*Abstracts of Four Theses in Numerical Analysis*, University of Michigan (1972)](https://hdl.handle.net/2027.42/7466))。論文は未確認 |
 | F. Cottier, U. Chabaud, [arXiv:2604.00766](https://arxiv.org/abs/2604.00766) | 項数の上限を固定して、コヒーレント状態(幅は固定)の和で任意の精度まで近似できる 1 モード状態の完全な特徴づけ(Theorem 2・8) | 証明の手法を変えて、近似 Gaussian rank の下界を得られるかを問いとして挙げている(§1.2) | 本文 |
 | U. Chabaud, D. Markham, F. Grosshans, [arXiv:1907.11009](https://arxiv.org/abs/1907.11009)(Phys. Rev. Lett. 124, 063605 (2020)) | stellar rank が有限の 1 モード純粋状態は、生成演算子の多項式を 1 個のガウス状態に作用させたもの(Theorem 2・4)。stellar rank が N 以下の状態の集合はトレースノルムで閉じている(Theorem 5) | 帰結 (a) の d = 1 の状態は、stellar rank が有限の状態の有限個の重ね合わせである。ガウス状態の個数を固定した和の閉包は扱わない | 本文 |
 | F. Wei, K.-W. Wu, Z. Liu, Z.-W. Liu, [arXiv:2610.02172](https://arxiv.org/abs/2610.02172) | border Gaussian rank の定義(Definition 7)と、テンソル冪についての指数的な下界 | f の border Gaussian rank は、本稿の記号で min{k : f ∈ closure(G_k)}。\|1⟩ の値 2 も示されている。有限の値を持つ状態の分類は見当たらない | 本文(「border」を含む箇所) |
 | O. Reardon-Smith, [arXiv:2610.03699](https://arxiv.org/abs/2610.03699) | Fock 状態をコヒーレント状態の和で近似するときの個数 Π_j(1 + m_j) | 幅が固定の場合 | 本文(「border」を含む箇所) |
 | D. Darrow, [arXiv:2612.31705](https://arxiv.org/abs/2612.31705) | 直線上の関数を N 個のガウスで一様近似するときの誤差の減り方 | 誤差の速さを扱い、極限の分類は扱わない。Lemma 5.5 は、(実係数の多項式)×(固定したガウス関数) を、中心か幅の差分で固定個数のガウス関数の極限として得る(帰結 (a) の ⇐ と同じ手法) | 本文(閉包・極限に触れる箇所) |
 
-読めていないもの: Schmidt 1970 と Kammler 1973 の論文本文、D. Braess, *Nonlinear Approximation Theory* (Springer, 1986)。
+読めていないもの: Schmidt 1970 と Kammler 1973 の論文本文、D. Braess, *Nonlinear Approximation Theory* (Springer, 1986)、
+R. P. Gosselin, *Nonlinear approximation using rapidly increasing functions*, Constr. Approx. 2 (1986) 253–261(要旨の冒頭だけ確認)。
 
 ## 10. 検証の記録
 
@@ -265,6 +266,8 @@ Bargmann 変換は、L²(ℝ) から Bargmann–Fock 空間 ℱ(重み π^{−1}
 | 2026-12-25 | v0.1(固定 SHA `14529d4` の本文) | Gemini 4 Neon | §2–§5: ACCEPT。§6–§7: REQUEST_CHANGES(n = 5 の構成が本文にない、§0 の (d) の行が本文と合わない)。反例はなし | v0.2 で反映(補題 5 を追加、§0、§7) |
 | 2026-12-25 | v0.2(固定 SHA `2126fe0`) | gpt-6.2-sol | §2–§5: ACCEPT。§6–§7: ACCEPT。Lean との対応: REQUEST_CHANGES(K_ε の定義の差、§0 の (d) の行)。文書の照合で指摘 2 件(系 C2 の記号、§9 の 3 行で項数の上限が落ちている) | v0.3 で反映(§0、§5 の K_ε の定義、§8、§9、README) |
 | 2026-12-25 | v0.2(固定 SHA `2126fe0` の本文と Lean の定理文) | Gemini 4 Neon | §2–§5: ACCEPT。§6–§7: ACCEPT。Lean との対応: REQUEST_CHANGES(K_ε の定義の差)。反例はなし | v0.3 で反映(§5 の K_ε の定義、README)。帰結 (a)(b3) と §6 (8) に理由を追記 |
+| 2026-12-25 | v0.3(固定 SHA `0248ed5`) | gpt-6.2-sol | §2–§5: ACCEPT。§6–§7: ACCEPT。Lean との対応: ACCEPT。文書の照合で指摘 2 件(§0 の補題 1 の Lean の列、§0 の査読の列) | v0.3.1 で反映(§0) |
+| 2026-12-25 | v0.3(固定 SHA `0248ed5` の本文、差分、Lean の定理文) | Gemini 4 Neon | §2–§5: ACCEPT。§6–§7: ACCEPT。Lean との対応: ACCEPT | 字句の提案を v0.3.1 で反映 |
 
 - 機械による検証: Lean 4 と Mathlib での形式化の範囲、定理名、本稿の文言との違い、Lean とは別に実装された検査器での確認の結果は [formal/gaussian-closure](../formal/gaussian-closure/README.md) に書く。
 - 計算による確認(repo 外、証明の代わりではない): 補題 1 を (k, m, s) の 9 通り・全順序で、記号計算で確認。補題 5 の p_* での値を記号計算で確認し、
@@ -273,6 +276,7 @@ Bargmann 変換は、L²(ℝ) から Bargmann–Fock 空間 ℱ(重み π^{−1}
 
 ## 11. 版履歴
 
+- v0.3.1(2026-12-25): v0.3 の固定 SHA(`0248ed5`)での査読の判定を §0 と §10 に記録し、§0 の補題 1 の Lean の列、帰結 (b3)、§9、README の字句を補った。主張と証明は v0.3 と同じ。
 - v0.3(2026-12-25): v0.2 の固定 SHA での査読 2 件を反映した。K_ε の定義を Lean と同じ形(その精度に達する和がある)に変更、§0 の (b2)(b3) を分割して (d) の Lean の列を限定、
   §8 の系 C2 の行と §9 の 3 行を訂正、Kammler の行を追加、§6 (8)・§6.1・帰結 (a)(b3) に理由を追記。証明の筋は v0.2 と同じ。
 - v0.2(2026-12-25): v0.1 の固定 SHA での査読 2 件を反映した。補題 5 と帰結 (b2)(b3) を追加、§0 の表に項数と Lean の列を追加して (d) の行を分割、
