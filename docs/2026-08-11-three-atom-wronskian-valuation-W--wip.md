@@ -2,6 +2,8 @@
 
 日付: 2026-08-11 / 著者: 本線 / status: **v0.2.1 — plain W accepted (R-W PASS)、static generalized W′ accepted (R-W′ PASS)**
 
+> **注記(2026-12-25)**: 一般の k の閉包定理の証明と、その検証の状態は、[直接証明の文書](2026-12-25-gaussian-closure-direct-proof--wip.md)にある。同文書は本ファイルの結果を使わない。
+
 > 本ファイルを plain c=3 の補題 W、static nested-limit の補題 W′、その直接帰結の唯一の authoring location とする。
 > F3′ witness の式と border-rank 帰結は
 > [FR仕様 §7](2026-08-10-three-atom-block-frame-preparation--wip.md)を参照し、本書では複製しない。

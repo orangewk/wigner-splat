@@ -1,6 +1,6 @@
 # 一般 c block-frame program (GC) — authoring document
 
-日付: 2026-08-18 / 著者: 本線 / status: **wip(draft PR #178。検証は複数 LLM の
+日付: 2026-08-18 / 著者: 本線 / status: **wip(査読の場は PR #178。検証は複数 LLM の
 fixed-SHA 査読 + 数値診断のみ — 人間による査読は未実施。外部査読体制は現存しない)**
 
 親文書: [閉包定理](2026-08-02-gaussian-border-rank-closure--wip.md)(§4.3.7 = router、
@@ -157,6 +157,11 @@ V ≢ 0 を L0 非依存の場合分けで示しており、本補題の (W_c-3)
 ## 4. GC packet 台帳(state は fail-closed)
 
 > **注記 2026-12-25**: open 行の位置づけは §1 の route 決定記録(2026-12-25)を参照。
+> 下の表には、あとの記録で変わった記述が残っている。行は書き換えず、ここに読み替えを書く。
+> - GC-4A.2c-Z の行の「core 受理を待って確定」: core は受理済みで、トップレベル A.2c は確定した(GC-4A.2c-core の行)。
+> - GC-5-T3a(集約)の行の「4 分割」: 子行は T3a-1〜T3a-6 と T2a-rd・T2b-iii まで増え、全て受理済み(GC-5-T3a-6 の行)。ROUTE-PROD の行の未解決と、T3 集約の open は残る。
+> - GC-5-SIGMA0 の行の「上表」は §8.38 の P0–P7 の表を指す。同じ行で「実施中」とある 2 件は終わった(C0-COORD は下の GC-5-C0-COORD の行、CENTRE-COVER は §8.47 の追記)。
+> - 「go/no-go 最小集合」の印: §1 の A.2・A.3 を分割したあとの集合は {A.0, A.1, A.2a, A.3a, A.2b, A.2c(core + Z), B.0, C.0}(§11 の v0.26.8)。
 
 | packet | 依存 | 出力・受理条件 | state |
 |---|---|---|---|
@@ -10574,6 +10579,7 @@ PR #179 の brief(`docs/2026-08-19-public-homodyne-data-brief--recorded.md` —
 
 ## 11. 版履歴
 
+- v0.29.205(2026-12-25): main へのマージに備えて、冒頭の「draft PR」を「PR」に直し、§4 の冒頭の注記に、あとの記録で変わった記述の読み替えを書いた。本文・受理記録・各行の state は不変。
 - v0.29.204(2026-12-25): §1 に route 決定記録(2026-12-25)を追加し、§4 の冒頭に参照を置いた。本文・受理記録・各行の state は不変。
 
 - v0.29.203(2026-11-10): **§8.58 に consult #30(Astra gpt-6-astra xhigh、read-only、HEAD `0582039`)と FRAME-USE-AUDIT(luna、同 HEAD)を

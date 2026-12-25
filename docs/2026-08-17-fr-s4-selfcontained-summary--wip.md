@@ -12,7 +12,7 @@
 
 ## 1. 背景
 
-Gaussian border rank 閉包定理 program([閉包文書](2026-08-02-gaussian-border-rank-closure--wip.md)、draft PR #178)の
+Gaussian border rank 閉包定理 program([閉包文書](2026-08-02-gaussian-border-rank-closure--wip.md)、PR #178)の
 補題 N は、衝突する Gaussian 原子族の span に対し cancellation-aware な exact frame(FR1–FR7、FR 文書 §4)を要求する。
 c=3(三原子)では FR1/FR2/FR4/FR3(X)(L-d) が既に閉じており(FR-S1′/S1″)、最後に残っていたのが
 **FR6 = 遠方成長の一様包絡評価**と FR5/FR7 の同時達成だった。本稿はその核心である弱包絡評価 (S4-Ew) の
@@ -62,11 +62,11 @@ rooted binary block tree を付す: leaf = 原子、internal node `H = X + Y`、
 
 **意味**: 自明評価の指数は `(1−δ)|z|²/2 + R|z|` だが、それは**各原子**に対するもの。本補題は
 cancellation で norm が潰れた**正規化結合**に対して、係数損失 `δ/2·|z|²/2` だけで済む一様包絡を与える。
-これが c=3 FR ledger の FR6 を(FR5/FR7 とともに)閉じる。
+これが program 内の c=3 FR ledger の FR6 を(FR5/FR7 とともに)閉じる。
 
 **非主張**: 多項式形 (E-d)(一般 c の義務として open)、補題 N 本体の量化完備化、閉包定理・系 C1、
 一般 c(B2/S4、L2b/L3)。いずれも閉包文書側で open のまま。
-(注記 2026-12-25: 閉包定理と系 C1 の状態は[直接証明](2026-12-25-gaussian-closure-direct-proof--wip.md) §0 を参照。)
+(注記 2026-12-25: この一覧は 2026-08-17 の時点のもの。補題 N の量化は、c ≤ 3 の場合は閉包文書 §4.3.6 で受理済みで、一般 c は open のまま。閉包定理と系 C1 の証明と検証の状態は[直接証明](2026-12-25-gaussian-closure-direct-proof--wip.md) §0 を参照。)
 
 ## 4. 証明の構造
 
@@ -173,12 +173,12 @@ effective rank(1/2/3)× `T ≥ 3` / `T < 3` の場合分けで (S4-Ew)。
   `s ∈ [10⁻³,1]` 含む)で違反なし・最小余裕 ×96。C0 は 3 class × 1500 配置で違反なし
   (深い cancellation `D_H ≈ 7×10⁵` の配置で余裕 ~1.9×10⁴)。独立検算(70 桁精度)でも違反なし。
 - 主張面の整合(禁止語彙 FR7、acceptance 表記、版同期)は repo の
-  [claim-surface tests](../tests/test_claim_surface_policy.py)(25 件)で機械監視。
+  [claim-surface tests](../tests/test_claim_surface_policy.py)で機械監視。
   監視対象は規範文書(FR 文書・閉包文書)であり、本要約自体は対象外。
 
 **残余(open)**: c=3 FR arc 全体の人間による査読(未実施 — 現存する査読体制なし)、
 補題 N 本体の量化完備化、一般 c
-((E-d)、B2/S4、L2b/L3)、系 C1。本稿の結果はこれらを主張しない。(系 C1 は §3 の注記を参照。)
+((E-d)、B2/S4、L2b/L3)、系 C1。本稿の結果はこれらを主張しない。(補題 N と系 C1 は §3 の注記を参照。)
 
 ## 8. 全証明の所在
 

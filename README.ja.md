@@ -257,6 +257,7 @@ experiments/
   02_densification/   # K=4 から適応成長させる再構成(固定 K=8 を上回る)
   03_mle_baseline/    # splat vs MLE 対照実験(反証条件の判定)
 tests/           # フォワードモデルと物理の整合性テスト
+formal/          # ガウス関数の和の極限についての定理の Lean 4 の証明
 docs/
   prior-art-survey.md  # 先行研究サーベイ(2026-07-06)
 ```

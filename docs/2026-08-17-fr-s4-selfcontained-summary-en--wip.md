@@ -14,7 +14,7 @@ Date: 2026-08-17 / Author: mainline / status: **wip — summary, non-normative**
 ## 1. Background
 
 Within the Gaussian border-rank closure program
-([closure draft](2026-08-02-gaussian-border-rank-closure--wip.md), draft PR #178), Lemma N requires a
+([closure draft](2026-08-02-gaussian-border-rank-closure--wip.md), PR #178), Lemma N requires a
 cancellation-aware exact frame for the span of colliding Gaussian atoms, subject to seven obligations
 FR1–FR7 (FR document §4). For c=3 (three atoms), obligations FR1/FR2/FR4 and FR3(X)(L-d) were closed
 earlier (frame constructions FR-S1′/S1″); the last open block was **FR6 — a uniform far-field envelope
@@ -78,7 +78,9 @@ FR5/FR7) in the program-internal c=3 FR ledger.
 **Non-claims.** The polynomial-envelope form (E-d) (open, an obligation of general c), the quantified
 completion of Lemma N itself, the closure theorem and Corollary C1, and general c (B2/S4, L2b/L3) — all
 remain open on the closure-draft side.
-(Note, 2026-12-25: for the status of the closure theorem and Corollary C1, see §0 of the
+(Note, 2026-12-25: this list is as of 2026-08-17. The quantified form of Lemma N is accepted for c ≤ 3 in
+§4.3.6 of the closure draft and remains open for general c. For the proofs of the closure theorem and Corollary C1
+and the status of their verification, see §0 of the
 [direct proof](2026-12-25-gaussian-closure-direct-proof--wip.md), in Japanese.)
 
 ## 4. Proof architecture
@@ -139,7 +141,7 @@ both in the numerator and in the norming, so no scale-dependent factor survives 
   max(‖X‖,‖Y‖)·‖G‖_{∞,I_N} ≤ C_anc·‖H‖,   C_anc = max{6, (3/2)C_s}.
 
 Proof skeleton: on `t ≤ 2` the singleton is zero-free with `|Y| ≥ c_Y‖Y‖` (closed-form norm upper bound
-plus an exponent lower bound). Split on `A := ‖H‖` vs `B := ‖Y‖`: if `A ≥ B/2` use `|G| ≤ 2` and
+plus an exponent lower bound). Let `M := max(‖X‖,‖Y‖)` and split on `A := ‖H‖` vs `B := ‖Y‖`: if `A ≥ B/2` use `|G| ≤ 2` and
 `M ≤ 3A` directly; if `A < B/2` use the singleton-anchored bound `‖G‖ ≤ C_s A/B` against `M ≤ (3/2)B`.
 
 **M1 (mode audit, `fd18e9d`).** A corollary of the accepted coverage lemma (S4b-COV, `c36d818`): the
@@ -199,13 +201,13 @@ All constants assemble in closed form from `(δ,R)` and three uniform kernel con
   violation (margin ~1.9×10⁴ on a deep-cancellation configuration with `D_H ≈ 7×10⁵`). An independent
   recomputation at 70-digit precision also found no violation.
 - Claim-surface consistency (the FR7 forbidden vocabulary, acceptance markings, version sync) is
-  machine-monitored by the repo's [claim-surface tests](../tests/test_claim_surface_policy.py)
-  (25 tests). These tests monitor the normative documents (the FR document and the closure draft);
+  machine-monitored by the repo's [claim-surface tests](../tests/test_claim_surface_policy.py).
+  These tests monitor the normative documents (the FR document and the closure draft);
   this summary itself is not among their targets.
 
 **Open items:** human review of the entire c=3 FR arc (none has taken place, and no review process
 currently exists), the quantified completion of Lemma N itself, general c ((E-d), B2/S4, L2b/L3), and
-Corollary C1 (see the note in §3). This note claims none of them.
+Corollary C1 (for Lemma N and Corollary C1, see the note in §3). This note claims none of them.
 
 ## 8. Where the full proofs live
 

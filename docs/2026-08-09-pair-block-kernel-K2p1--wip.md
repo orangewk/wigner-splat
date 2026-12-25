@@ -4,6 +4,9 @@
 残証明義務は §3.8.6 の台帳だけを参照する。§3.7–3.8.5 は撤回済み試行を含む研究記録で、
 QR5 の現行証明ではない。**
 
+> **注記(2026-12-25)**: 一般の k の閉包定理の証明と、その検証の状態は、[直接証明の文書](2026-12-25-gaussian-closure-direct-proof--wip.md)にある。同文書は本ファイルの結果を使わない。
+> 本ファイルは 2026-08 の経路の記録である。本文の「次工程」「待ち」「未レビュー」「未証明」「open」は、それを書いた版の時点の状態を指す。その後の状態は版履歴と、[FR 文書](2026-08-10-three-atom-block-frame-preparation--wip.md) §10.7 の表を参照。
+
 > 位置づけ: [三原子一遷移補題](2026-08-09-three-atom-one-transition--wip.md) §3.7.4 の
 > 残補題 2(Sol C.4 提案を検算の上採用)。pair を Taylor 置換せず exact block のまま保持する
 > 新 kernel — phantom envelope 問題(§3.6.0 反例)を包絡の定義で根治し、(iii) 型証明書の
@@ -18,6 +21,7 @@ pair held: β_B := sup_K|η| ≤ 1/8(η := q₂ − q₁)。K 長さ 1、E ⊆ K
 (U_T > −∞ 各点: B₁₂ の零点でも m₃ は有限。)
 
 **予想 K(2)+1(v0.1)**: ‖e^{−U_T}F‖_{∞,K} ≤ C_T ρ⁻⁴ ‖e^{−U_T}F‖_{∞,E}(C_T 絶対定数)。
+(注記 2026-12-25: この予想は偽。§3.5 の五次共鳴の反例を参照。現行の主張は指数 5 の QR5(§3.8.6)。)
 
 設計性質(いずれも定義から直ちに):
 - **天井**: e^{−U_T}|F| ≤ 2 が **exact** に成立(|F| ≤ |B₁₂| + e^{m₃} ≤ 2e^{U_T})。
@@ -1197,11 +1201,11 @@ r−1番目まで `θ_{r−1}≤32B^{r−1}ρ⁻⁵σ_H` と仮定すれば、�
    3c. ~~SN/R2′・片側 stencil・zero-free/C₆~~ **完了(§3.8.10、R-P4 R2)**。
    3d. ~~QR5 本体~~ **完了(P1–P4、R-P3)**。tree-envelope U_T の指数5で確定。
 4. **次工程**: [c=3 exact block-frame preparation (FR)](2026-08-10-three-atom-block-frame-preparation--wip.md)
-   の plain FR-S1′ / nested FR-S1″ は R-A′ / R-A″ PASS。次は FR-S4。
+   の plain FR-S1′ / nested FR-S1″ は R-A′ / R-A″ PASS。次は FR-S4。(注記 2026-12-25: FR-S4 は FR 文書 §10 で全 packet 受理済み。)
    QR5 は exact 2+1 節点 kernel として使う。
    直接 U_T→U_F 比較と intended QR5 child への旧 DC bridge は near-phantom 族で破れる。
    wrapper Γ(3) は FR 完成まで open。
-5. K2Q fixed-head 独立再査読。
+5. K2Q fixed-head 独立再査読。(注記 2026-12-25: 終わった。判定は [K2Q](2026-08-09-quadratic-phase-turan-K2Q-weight21--wip.md) の冒頭を参照。)
 
 ## 6. 版履歴
 

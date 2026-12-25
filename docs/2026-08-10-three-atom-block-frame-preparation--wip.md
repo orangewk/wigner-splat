@@ -2,6 +2,9 @@
 
 日付: 2026-08-10 / 著者: 本線 / status: **v0.15.1 — FR-S1′/FR-S1″ accepted、base FR-S4-0 interface accepted (R-S4-0 R9 PASS、fixed SHA `56498bb`)、補題 RF accepted(R-RF R2 PASS `9f19389`、minors `c271919`)、`root-far` row resolved + 昇格監査 accepted(R-RF-PROMOTE、§10.7)、polynomial ΣA program PΣ-1/2/3/4 accepted(R-PS4 R3 PASS `58b9c9f`、§10.5.4/§10.7)、S4b-COV0/COV1 accepted(R-COV1 R4 PASS `c36d818`、§10.5.5)— **S4b closure 完結**、**S4a program 完結・(S4-Ew) 閉鎖**(§10.8 全 8 packet accepted、R-EW R2 PASS `b39216f`)、**S4c accepted(R-S4C R3 PASS `b6bbe01`、§10.9)— FR-S4 全 program 完結、program 内 c=3 FR ledger 閉鎖(caveat: **人間による査読は未実施** — 検証は複数 LLM の adversarial fixed-SHA 査読 + 数値診断のみ。公開リポジトリだが外部査読体制は現存しない。v0.15.1 で caveat 文言を実態同期)****
 
+> **注記(2026-12-25)**: 一般の k の閉包定理の証明と、その検証の状態は、[直接証明の文書](2026-12-25-gaussian-closure-direct-proof--wip.md)にある。同文書は本ファイルの結果を使わない。
+> 本ファイルは 2026-08 の経路の記録である。本文の「未証明」「予想」「proof claim なし」「待ち」「open」は、それを書いた版の時点の状態を指す。その後の状態は §10.7 の表と版履歴を参照。
+
 > 本ファイルを c=3 FR の唯一の authoring location とする。由来は
 > [三原子一遷移文書 §3.7.5](2026-08-09-three-atom-one-transition--wip.md)の命題 DC-NG。
 > DC-NG は固定 SHA `1392266` の R-DCNG(A1–A7) PASS。tree-envelope QR5(U_T) は

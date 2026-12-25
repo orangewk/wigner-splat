@@ -197,6 +197,7 @@ its source README and attribution under `experiments/12_gkp_data/data/`.
 wigner_splat/   forward models, fitters, physical Gaussian-ket models, and MLE baselines
 experiments/    reproducible synthetic and public-data experiments
 tests/          numerical and physical-consistency tests
+formal/         Lean 4 proofs of theorems on limits of sums of Gaussians
 docs/           research log, surveys, and reproducibility notes
 ```
 

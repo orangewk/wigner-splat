@@ -1,12 +1,15 @@
 # 三原子一遷移補題(c = 3)— wip
 
-日付: 2026-08-09 / 著者: 本線 / status: **wip — v0.7.6: plain FR-S1′ R-A′ / nested FR-S1″ R-A″ PASS、旧split(i)はU_F chart限定、S4 held rootはQR5、次は FR-S4。
+日付: 2026-08-09 / 著者: 本線 / status: **wip — v0.7.6: plain FR-S1′ R-A′ / nested FR-S1″ R-A″ PASS、旧split(i)はU_F chart限定、S4 held rootはQR5、次は FR-S4(注記 2026-12-25: FR-S4 は FR 文書 §10 で全 packet 受理済み)。
 F3′ により旧 held 分岐の次数4帳簿は撤回済み。
 intended QR5 child への old DC bridge は反例で撤回済み。
-五次共鳴が直接反証するのは tree envelope QR5 の指数 4 で、tree 指数の sharp 予想は 5。
+五次共鳴が直接反証するのは tree envelope QR5 の指数 4 で、tree 指数の sharp 予想は 5(注記 2026-12-25: その後の状態は [K2p1](2026-08-09-pair-block-kernel-K2p1--wip.md) §5 の 3d を参照)。
 tree QR5 は固定 SHA 27a1817 の R-P3 まで PASS。direct U_T→U_F 一様比較は phantom 反例で偽。
 DC-NG は固定 SHA 1392266 の R-DCNG(A1–A7) PASS。
 次の本体 = cancellation-aware exact block-frame preparation (FR)、多重遷移。旧「Γ(3) ≥ 5」主張は撤回のまま。**
+
+> **注記(2026-12-25)**: 一般の k の閉包定理の証明と、その検証の状態は、[直接証明の文書](2026-12-25-gaussian-closure-direct-proof--wip.md)にある。同文書は本ファイルの結果を使わない。
+> 本ファイルは 2026-08 の経路の記録である。本文の「次工程」「待ち」「未レビュー」「未証明」「open」は、それを書いた版の時点の状態を指す。その後の状態は版履歴と、[FR 文書](2026-08-10-three-atom-block-frame-preparation--wip.md) §10.7 の表を参照。
 
 > 位置づけ: 閉包ドラフト §4.3.5.3 の「次の具体タスク」。kernel は
 > [K2](2026-08-08-quadratic-phase-turan-K2.md)(c = 2。査読statusは同文書の canonical R-K2 欄を参照)と
@@ -403,7 +406,7 @@ status は **plain FR-S1′とnested FR-S1″まで accepted / FR全体は未証
 `(E-d)`/FR5–FR7 (FR-S4)。QR5 は FR5 の 2+1 node kernel だけを供給する。
 
 従って c=3 の次の blocker は frame 選択そのものではなく、**選択済みの exact cancellation-aware
-block frame に `(E-d)` と N3′/N4 envelope を与える FR-S4**である。§3.5/§3.6 の証明書は
+block frame に `(E-d)` と N3′/N4 envelope を与える FR-S4**である(注記 2026-12-25: FR-S4 は、`(E-d)` の代わりに弱い形 (E-w) を使って受理された。`(E-d)` は一般 c の義務として残る。FR 文書 §10.2 を参照)。§3.5/§3.6 の証明書は
 pivot/chart 選択の診断には使えるが、それだけで reduction 完了とは数えない。
 
 ## 4. sharp test(検証条項)
@@ -429,7 +432,7 @@ U_F-transfer/wrapper への帰結は bridge 待ちである。
    三者択一(転送 / 深消滅証明書 / pair 縮退証明書)。envelope 損失 ≤ e⁴、無限損失は反例と同一現象。
    副産物: §1 の無条件形は偽(phantom envelope 反例)— 二者択一形へ訂正。
 4. **次工程**: [c=3 exact block-frame preparation (FR)](2026-08-10-three-atom-block-frame-preparation--wip.md)
-   の plain FR-S1′ / nested FR-S1″ は R-A′ / R-A″ PASS。次は FR-S4。
+   の plain FR-S1′ / nested FR-S1″ は R-A′ / R-A″ PASS。次は FR-S4。(注記 2026-12-25: FR-S4 は FR 文書 §10 で全 packet 受理済み。)
    内側 r=1(B) / 外側(ii)/(iii)は FR-S4 の pivot/chart 診断に用いる。
 5. 敵対的レビュー(luna)→ 数値検証 → 受諾判定(保持枝 R1 済み、分裂枝 §3.6 が対象)。
 6. 一遷移制限の除去(多重遷移帰納)— 本補題では扱わない。

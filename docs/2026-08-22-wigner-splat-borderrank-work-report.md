@@ -2,6 +2,8 @@
 
 # wigner-splat 閉包プログラム 作業報告書
 
+注記(2026-12-25): 2026-08-22 の時点の記録である。この経路のその後は[一般 c の文書](2026-08-18-general-c-block-frame-program--wip.md)に、一般の k の閉包定理の証明は[直接証明の文書](2026-12-25-gaussian-closure-direct-proof--wip.md)にある。
+
 ## 1. TL;DR
 
 本日、BORD-22 の T2 chain（T2a → T2b-0/i/ii → T2c）が完成した。受理 packet は 5 件、固定 SHA 査読は計 24 round。T2c は R8、SHA 15b272e で受理された。現在は T3 の 3+1 分割（T3a0/T3a/T3b/T3c）へ移行し、TS-1/TS-2 statement を登録済み、R-T3S R1 を審査中である。T3 の総見積りは 14–24R。
