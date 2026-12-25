@@ -14,7 +14,8 @@ The proofs use [Mathlib](https://github.com/leanprover-community/mathlib4).
 | Corollary 1.3 (a), (b) | `closure_of_gaussian_sums` | `MainClosure.lean` | `d` may be 0. The closure in `H^σ` is a set of tempered distributions, so the theorem compares it with the image of the closure in `L²` |
 | Corollary 1.3 (c) | `mem_closure_gaussian_sums_iff` | `Products.lean` | `d` may be 0. The finite sum may be empty |
 
-Theorem 1.5 is not formalized. The project [`gaussian-closure`](../gaussian-closure/README.md) covers the statement of Theorem 1.4, with a different proof.
+Theorem 1.5, Proposition 5.1, the remarks and the examples of the paper are not formalized.
+The project [`gaussian-closure`](../gaussian-closure/README.md) covers Theorem 1.4, with a different proof, and the statement about `K_ε(f)` in Section 4.
 
 The lemmas are formalized as far as these results need them:
 
