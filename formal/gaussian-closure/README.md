@@ -3,6 +3,7 @@
 Lean 4 proofs of Lemma 1, Theorems 1 and 2, and Corollary 3 of the
 [direct proof of the closure theorem](../../docs/2026-12-25-gaussian-closure-direct-proof--wip.md) (in Japanese; called "the document" below).
 The proofs use [Mathlib](https://github.com/leanprover-community/mathlib4). They were written by Claude Opus 5.6.
+Corollary 3 is Theorem 1.4 of the paper [Limits of sums of k Gaussians with variable widths](https://doi.org/10.5281/zenodo.25620150).
 
 ## Claims and theorems
 
@@ -17,7 +18,8 @@ The proofs use [Mathlib](https://github.com/leanprover-community/mathlib4). They
 | Corollary 3, any `d` | `notMem_closure_gaussianSumsD`, `tendsto_approxCost_gaussiansD`, `approxCost_gaussiansD_lt_top` | `Multi.lean`, `Density.lean` | The proof differs: the text argues one coordinate at a time, and the Lean proof shows that the zero set of the limit is invariant under translations up to null sets (`ae_zero_or_ae_ne_zero`). The error is measured as for `d = 1`. `d` may be 0 |
 | Corollary 3, any `d`, number defined by the fidelity | `tendsto_fidelityCost_gaussiansD`, `fidelityCost_gaussiansD_lt_top` | `Multi.lean`, `Density.lean` | Finiteness is proved for every `ε > 0`, the text takes `0 < ε < 1`. `d` may be 0 |
 
-Theorem 4, Lemma 5, the consequences (a), (b), (c2), (c3), the description of the limits for `m = 1` in the first half of (d), and the second half of (d) are not formalized.
+The project [`gaussian-limits`](../gaussian-limits/README.md) covers Theorem 4 (Theorem 1.2 (a) of the paper), the consequence (a) (Corollary 1.3 (c)), and the description of the limits for `m = 1` in the first half of (d) (the case `m = 1` of Theorem 1.1).
+Lemma 5, the consequences (b), (c2), (c3), and the second half of (d) are not formalized.
 
 ## Definitions that the statements rely on
 
