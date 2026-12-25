@@ -3,6 +3,7 @@
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.21387212.svg)](https://doi.org/10.5281/zenodo.21387212)
 [![Preprint](https://img.shields.io/badge/preprint-10.5281%2Fzenodo.21457048-blue)](https://doi.org/10.5281/zenodo.21457048)
 [![Theory note](https://img.shields.io/badge/theory%20note-10.5281%2Fzenodo.21698699-blue)](https://doi.org/10.5281/zenodo.21698699)
+[![Limits of Gaussian sums](https://img.shields.io/badge/limits%20of%20Gaussian%20sums-10.5281%2Fzenodo.25620150-blue)](https://doi.org/10.5281/zenodo.25620150)
 
 **Constructively physical Gaussian representations for continuous-variable quantum-state tomography.**
 
@@ -259,6 +260,18 @@ approximate Gaussian rank* (2026),
 lower-bound theorems for a restricted dictionary and the measured K–ε curves;
 the GKP robust-zero census in it is numerically supported, not
 computer-certified.
+
+A third paper treats sums of at most k Gaussians whose widths, centres, and
+coefficients are all free: W. Kawashima, *Limits of sums of k Gaussians with
+variable widths* (2026),
+[DOI: 10.5281/zenodo.25620150](https://doi.org/10.5281/zenodo.25620150)
+(concept DOI; the record contains the paper and Lean 4 proofs of its theorems,
+except the one for k ≤ 3 in one variable). It describes the functions that such
+sums approximate to arbitrary accuracy, and gives a condition under which no
+fixed k suffices. The theorems, the proofs, and the Lean code were produced by
+language models; no human expert has checked the proofs. The development is in
+[issue #135](https://github.com/orangewk/wigner-splat/issues/135) and
+[PR #178](https://github.com/orangewk/wigner-splat/pull/178).
 
 If this software or its research record is useful, please cite it using
 [`CITATION.cff`](CITATION.cff). The exact archived `v0.1.0` release is
