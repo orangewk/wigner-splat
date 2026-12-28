@@ -4,6 +4,7 @@
 [![Preprint](https://img.shields.io/badge/preprint-10.5281%2Fzenodo.21457048-blue)](https://doi.org/10.5281/zenodo.21457048)
 [![Theory note](https://img.shields.io/badge/theory%20note-10.5281%2Fzenodo.21698699-blue)](https://doi.org/10.5281/zenodo.21698699)
 [![Limits of Gaussian sums](https://img.shields.io/badge/limits%20of%20Gaussian%20sums-10.5281%2Fzenodo.25620150-blue)](https://doi.org/10.5281/zenodo.25620150)
+[![Number of Gaussians](https://img.shields.io/badge/number%20of%20Gaussians-10.5281%2Fzenodo.25659019-blue)](https://doi.org/10.5281/zenodo.25659019)
 
 **Constructively physical Gaussian representations for continuous-variable quantum-state tomography.**
 
@@ -219,7 +220,7 @@ its source README and attribution under `experiments/12_gkp_data/data/`.
 wigner_splat/   forward models, fitters, physical Gaussian-ket models, and MLE baselines
 experiments/    reproducible synthetic and public-data experiments
 tests/          numerical and physical-consistency tests
-formal/         Lean 4 proofs of theorems on limits of sums of Gaussians
+formal/         Lean 4 proofs of theorems on sums of Gaussians: their limits and the number of terms
 docs/           research log, surveys, and reproducibility notes
 ```
 
@@ -273,6 +274,19 @@ fixed k suffices. The theorems, the proofs, and the Lean code were produced by
 language models; no human expert has checked the proofs. The development is in
 [issue #135](https://github.com/orangewk/wigner-splat/issues/135) and
 [PR #178](https://github.com/orangewk/wigner-splat/pull/178).
+
+A fourth paper bounds the number of Gaussians from below: W. Kawashima, *The
+number of Gaussians needed to approximate a jump* (2026),
+[DOI: 10.5281/zenodo.25659019](https://doi.org/10.5281/zenodo.25659019)
+(concept DOI). For a function of one variable with a jump, in the function or
+in a derivative, a sum of k Gaussians with free complex widths, centres, and
+coefficients has an L¹ error of at least exp(−C k^(2/3) log(2k) − K) near the
+jump. A small relative L² error ε therefore needs at least
+c (log(1/ε) / log log(1/ε))^(3/2) Gaussians. These two results, Theorem 1.1 and
+Corollary 1.2, have Lean 4 proofs in
+[`formal/gaussian-count/`](formal/gaussian-count/README.md); the other results
+of the paper are not formalized. The theorems, the proofs, and the Lean code
+were produced by language models; no human expert has checked the proofs.
 
 If this software or its research record is useful, please cite it using
 [`CITATION.cff`](CITATION.cff). The exact archived `v0.1.0` release is
