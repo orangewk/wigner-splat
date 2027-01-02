@@ -5,6 +5,7 @@
 [![Theory note](https://img.shields.io/badge/theory%20note-10.5281%2Fzenodo.21698699-blue)](https://doi.org/10.5281/zenodo.21698699)
 [![Limits of Gaussian sums](https://img.shields.io/badge/limits%20of%20Gaussian%20sums-10.5281%2Fzenodo.25620150-blue)](https://doi.org/10.5281/zenodo.25620150)
 [![Number of Gaussians](https://img.shields.io/badge/number%20of%20Gaussians-10.5281%2Fzenodo.25659019-blue)](https://doi.org/10.5281/zenodo.25659019)
+[![Parity in Gaussian scattering](https://img.shields.io/badge/parity%20in%20Gaussian%20scattering-10.5281%2Fzenodo.25869821-blue)](https://doi.org/10.5281/zenodo.25869821)
 
 **Constructively physical Gaussian representations for continuous-variable quantum-state tomography.**
 
@@ -287,6 +288,34 @@ Corollary 1.2, have Lean 4 proofs in
 [`formal/gaussian-count/`](formal/gaussian-count/README.md); the other results
 of the paper are not formalized. The theorems, the proofs, and the Lean code
 were produced by language models; no human expert has checked the proofs.
+
+A fifth paper studies what one particle can record about two others that pass
+it, when all particles repel each other with the same Gaussian potential:
+W. Kawashima, *Separation of individual and parity information in Gaussian
+scattering* (2027),
+[DOI: 10.5281/zenodo.25869821](https://doi.org/10.5281/zenodo.25869821)
+(concept DOI; the record contains the paper and a ZIP file with its source, the
+programs that produced its numerical values, and their stored outputs). Two
+bits are encoded in the transverse positions of two particles, and a third
+particle, the relay, is passed by both in turn. In the limit of large masses
+each passage multiplies the wave function by a phase. For the model in which
+the two phases act on the relay in direct succession, the paper proves an
+inequality which shows that the relay alone cannot both record whether the two
+bits are equal and forget which of the two pairs of equal bits was present,
+while the five transverse lengths of the configuration are bounded. It then
+gives two configurations in which a further particle passes the relay
+afterwards. In the limit of large masses the reduced state of this particle is
+exactly the same for the two equal inputs, and likewise for the two unequal
+inputs, and whether the inputs are equal can be read from it with a probability
+of error that tends to 0 as the repulsion becomes strong. For finite masses,
+and under a stated condition on the mass and the strength of the repulsion, the
+paper bounds the distance of the wave function from this limit. These are
+statements about a model; the paper gives no estimate of what an experiment
+would need. The mathematical content, the text, and the programs were produced
+by AI systems in sessions directed by the author; no human expert has checked
+the proofs, they have not been formalized, and the paper does not claim that
+the results are new. The work is tracked in
+[issue #200](https://github.com/orangewk/wigner-splat/issues/200).
 
 If this software or its research record is useful, please cite it using
 [`CITATION.cff`](CITATION.cff). The exact archived `v0.1.0` release is
